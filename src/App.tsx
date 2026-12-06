@@ -9,6 +9,7 @@ import { PolarityLab } from './components/PolarityLab';
 import { MathematicalDefense } from './components/MathematicalDefense';
 import { ApplicationsView } from './components/ApplicationsView';
 import { TutorWorkbench } from './components/TutorWorkbench';
+import { PresentationView } from './components/PresentationView';
 import { Compass, Shield, Zap } from 'lucide-react';
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
         {activeTab === 'defense' && <MathematicalDefense />}
         {activeTab === 'applications' && <ApplicationsView />}
         {activeTab === 'tutor' && <TutorWorkbench />}
+        {activeTab === 'presentation' && <PresentationView onOpenLab={() => setActiveTab('lab')} />}
       </main>
 
       {/* Clean Institutional Footer */}

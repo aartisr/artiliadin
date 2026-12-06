@@ -5,6 +5,8 @@ An interactive mathematical research studio, 3D manifold visualizer, and progres
 > **Academic Manuscript (APA Format):** See [`docs/Artiliadin_Theory_Nobel_Manuscript.md`](docs/Artiliadin_Theory_Nobel_Manuscript.md) for the complete peer-review-ready theoretical paper, formal lemmas, QED proofs, and experimental falsifiability protocols.
 >
 > **Mainstream Adoption Plan:** See [`docs/Mainstream_Adoption_Roadmap.md`](docs/Mainstream_Adoption_Roadmap.md) for the 4-phase mathematical hardening, Lean 4 verification, Monte Carlo benchmarking, hardware testbed, and journal submission strategy.
+>
+> **30-Page Presentation Deck:** Download [`docs/Artiliadin_30_Page_Presentation.pdf`](docs/Artiliadin_30_Page_Presentation.pdf) or read [`docs/Artiliadin_30_Page_Presentation.md`](docs/Artiliadin_30_Page_Presentation.md) (and explore the interactive **30-Page Deck** tab in the app) for the layman-friendly + mathematically rigorous 30-page visual presentation.
 
 ---
 
@@ -50,6 +52,7 @@ On their own, bare continuous polarity numbers ($\mathbb{P} \cong \mathbb{R}_{>0
 - **Mathematical Defense (`src/components/MathematicalDefense.tsx`):** Formal KaTeX proof registry for Postulate I, Axiom II, Theorems III–V, and the 5-step Artiliadin transformation on Pleccative numbers.
 - **Applications Workbench (`src/components/ApplicationsView.tsx`):** Interactive models for AI Attention Gradients, Post-Quantum Geodesic Cryptography, and Decoherence-Free NISQ Quantum Buses.
 - **Guided Tutoring Workbench (`src/components/TutorWorkbench.tsx` & `src/visualizers/TutorVisuals3D.tsx`):** Progressive 3D visual sandbox (Wall Switch vs. Spinning Coin vs. Pleccative Dimmer), symbol-by-symbol equation decoders, worked numerical examples, and Socratic checks.
+- **30-Page Interactive Presentation (`src/components/PresentationView.tsx` & `src/visualizers/PresentationCanvas.tsx`):** Six-act, 30-page layman-to-rigor presentation with live interactive visuals, KaTeX derivations, explicit scope boundaries, and 30-page PDF print export.
 
 ## Local Development
 

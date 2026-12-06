@@ -17,11 +17,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, onLaunc
     { id: 'lab', label: 'Polarity Lab' },
     { id: 'defense', label: 'Mathematical Defense' },
     { id: 'applications', label: 'Applications' },
-    { id: 'tutor', label: 'Tutoring Workbench' }
+    { id: 'tutor', label: 'Tutoring' },
+    { id: 'presentation', label: '30-Page Deck' }
   ];
 
   return (
-    <header className="flex items-center justify-between gap-8 px-8 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50 transition-colors">
+    <header className="flex flex-wrap items-center justify-between gap-4 lg:gap-8 px-6 lg:px-8 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50 transition-colors">
       {/* Zone 1: Brand wordmark */}
       <div className="flex items-center gap-3 shrink-0 cursor-pointer" onClick={() => setActiveTab('lab')}>
         <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
@@ -38,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, onLaunc
       </div>
 
       {/* Zone 2: Nav links */}
-      <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+      <nav className="flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300 overflow-x-auto">
         {navItems.map(item => (
           <button
             key={item.id}
