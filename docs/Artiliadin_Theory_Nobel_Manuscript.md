@@ -1,6 +1,6 @@
 Running head: ARTILIADIN THEORY AND PLECCATIVE MANIFOLDS
 
-# Geometric Stabilization of Pleccative Manifolds: Hopf-Rotor Closure, Chern–Stokes Topology, Azimuthal Orthogonality, and Shannon-Bounded Post-Binary Signaling
+# Artiliadin Theory: Topological Geometry and Information Capacity of Pleccative Manifolds
 
 ---
 
