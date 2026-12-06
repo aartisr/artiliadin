@@ -12,6 +12,7 @@ import {
   ARTILIADIN_TRANSFORMS,
 } from '../domain/mathEngine';
 import { MathView } from './MathView';
+import { ArtiliadinVisualShowcase } from './ArtiliadinVisualShowcase';
 import { Shield, CheckCircle2, Award, BookMarked, Sparkles } from 'lucide-react';
 
 export const MathematicalDefense: React.FC = () => {
@@ -21,20 +22,8 @@ export const MathematicalDefense: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-10 space-y-12">
-      {/* Header */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
-        <div className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-2">
-          <span>Invaluable Mathematical Defense</span>
-          <span>·</span>
-          <span>Theorem V Anti-Decoherence Shield</span>
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Defending Pleccative Numbers
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
-          Separates established differential geometry (exact metric invariance, Chern–Stokes integral N = 1, azimuthal orthogonality, and Shannon bounds) from proposed hardware realizations.
-        </p>
-      </div>
+      {/* Visual Proof Engine: Animations, Video Reel, Illustrations & Worked Examples */}
+      <ArtiliadinVisualShowcase />
 
       {/* Pleccative Definition Banner */}
       <div className="bg-gradient-to-r from-indigo-900 to-slate-900 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden">
@@ -58,17 +47,17 @@ export const MathematicalDefense: React.FC = () => {
         </div>
       </div>
 
-      {/* What Exactly Does Artiliadin Do to Pleccative? */}
+      {/* Formal Summary Table of Artiliadin Operations */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 space-y-6">
         <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
           <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">
-            Mechanism of Action
+            Formal Operator Ledger
           </div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            What Exactly Does Artiliadin Do to Pleccative Numbers?
+            Summary Matrix: Bare Pleccative vs. Artiliadin Manifold
           </h2>
           <p className="text-xs text-slate-500 mt-1 max-w-3xl">
-            Bare Pleccative numbers are continuous coordinates on S² between +1 and -1. Artiliadin Theory applies five differential-geometric and field-theoretic structures to transport and stabilize those coordinates.
+            Concise side-by-side reference of the five differential-geometric and field-theoretic structures demonstrated above.
           </p>
         </div>
 

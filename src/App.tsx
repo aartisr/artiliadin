@@ -13,7 +13,7 @@ import { PresentationView } from './components/PresentationView';
 import { Compass, Shield, Zap } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('lab');
+  const [activeTab, setActiveTab] = useState<string>('defense');
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors selection:bg-indigo-500 selection:text-white">

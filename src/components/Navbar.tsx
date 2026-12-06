@@ -15,7 +15,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, onLaunchSandbox }) => {
   const navItems = [
     { id: 'lab', label: 'Polarity Lab' },
-    { id: 'defense', label: 'Mathematical Defense' },
+    { id: 'defense', label: 'Visual Proofs' },
     { id: 'applications', label: 'Applications' },
     { id: 'tutor', label: 'Tutoring' },
     { id: 'presentation', label: '30-Page Deck' }
