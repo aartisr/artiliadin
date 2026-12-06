@@ -32,7 +32,7 @@ export const MathematicalDefense: React.FC = () => {
           Defending Pleccative Numbers
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-3xl">
-          The ultimate mathematical proof and invariance shield guaranteeing absolute noise resilience and information density without qubit decoherence.
+          Separates established differential geometry (exact metric invariance, Chern–Stokes integral N = 1, azimuthal orthogonality, and Shannon bounds) from proposed hardware realizations.
         </p>
       </div>
 
@@ -68,7 +68,7 @@ export const MathematicalDefense: React.FC = () => {
             What Exactly Does Artiliadin Do to Pleccative Numbers?
           </h2>
           <p className="text-xs text-slate-500 mt-1 max-w-3xl">
-            Bare Pleccative numbers are simply continuous polarity coordinates between +1 and -1. Artiliadin Theory is the five-part mathematical engine that turns those bare numbers into a noise-immune, conserved, multi-node computing manifold.
+            Bare Pleccative numbers are continuous coordinates on S² between +1 and -1. Artiliadin Theory applies five differential-geometric and field-theoretic structures to transport and stabilize those coordinates.
           </p>
         </div>
 
@@ -189,10 +189,10 @@ export const MathematicalDefense: React.FC = () => {
               Artiliadin Pleccative Manifold (ℙ)
             </div>
             <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300">
-              <MathView latex="z_{\text{plec}} = r \cdot \big(\cos\theta + i\sin\theta\,e^{i\phi}\big), \quad \langle \delta H, \nabla_\theta\mathcal{P}\rangle = 0" display={true} />
+              <MathView latex="z_{\text{plec}} = r \cdot \big(\cos\theta + i\sin\theta\,e^{i\phi}\big), \quad \langle \delta H_\phi, \nabla_\theta\mathcal{P}\rangle_g = 0" display={true} />
             </div>
             <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              Deterministic continuous field: non-destructive readout extracts θ and φ directly (~5.12 bits/symbol), while Theorem V deflects orthogonal noise.
+              Deterministic continuous manifold coordinate: non-destructive readout extracts θ and φ (~5.03 bits/symbol at 15 dB SNR on the equator), while Theorem V cancels purely azimuthal noise δH_φ to 1st order.
             </p>
           </div>
         </div>
@@ -283,8 +283,8 @@ export const MathematicalDefense: React.FC = () => {
               <MathView latex={activeTheorem.formula} display={true} />
             </div>
             <div className="flex items-center gap-2 text-[11px] text-emerald-600 dark:text-emerald-400 font-mono pt-2">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>Mathematically Verified & Proven</span>
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>{activeTheorem.verificationStatus}</span>
             </div>
           </div>
         </div>

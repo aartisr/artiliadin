@@ -295,8 +295,8 @@ export const TutorWorkbench: React.FC = () => {
             </div>
             <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
               {noiseBumpActive
-                ? 'Theorem V deflected the bump sideways! Your exact angle stayed locked at 0.000 drift.'
-                : 'Holds your exact smooth shade continuously—readable anytime with zero collapse.'}
+                ? 'Theorem V deflected the sideways azimuthal bump around the ring—polar tilt θ stayed exact to 1st order!'
+                : 'Holds your exact smooth shade continuously—readable anytime with zero projective collapse.'}
             </p>
           </div>
         </div>

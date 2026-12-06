@@ -3,6 +3,8 @@
 An interactive mathematical research studio, 3D manifold visualizer, and progressive tutoring workbench formalizing **Pleccative Numbers ($\mathbb{P}$)** under **Artiliadin Theory**.
 
 > **Academic Manuscript (APA Format):** See [`docs/Artiliadin_Theory_Nobel_Manuscript.md`](docs/Artiliadin_Theory_Nobel_Manuscript.md) for the complete peer-review-ready theoretical paper, formal lemmas, QED proofs, and experimental falsifiability protocols.
+>
+> **Mainstream Adoption Plan:** See [`docs/Mainstream_Adoption_Roadmap.md`](docs/Mainstream_Adoption_Roadmap.md) for the 4-phase mathematical hardening, Lean 4 verification, Monte Carlo benchmarking, hardware testbed, and journal submission strategy.
 
 ---
 
@@ -20,13 +22,13 @@ $$z_{\text{plec}} = r \cdot \mathcal{P}(\theta, \phi) = r\Big(\cos\theta + i\sin
 
 ## What Exactly Does Artiliadin Do to Pleccative?
 
-On their own, bare continuous polarity numbers would behave like an unshielded analog signal—vulnerable to thermal noise, undefined curvature distances, and network phase drift. **Artiliadin Theory** is the mathematical and physical operator framework that transforms bare Pleccative numbers into an indestructible, high-density computational manifold through **five exact operations**:
+On their own, bare continuous polarity numbers ($\mathbb{P} \cong \mathbb{R}_{>0} \times S^2$) behave as unshielded analog coordinates—lacking covariant transport rules and exposed to phase/amplitude drift. **Artiliadin Theory** is a proposed differential-geometric and field-theoretic framework applying **five mathematical operations**:
 
-1. **Riemannian Metric Endowing (Axiom II):** Equips $(\theta, \phi)$ with the compatible metric tensor $g_{\mu\nu} = \text{diag}(1, \sin^2\theta)$ satisfying $\nabla_\lambda g_{\mu\nu} = 0$, guaranteeing norm preservation along geodesic transport.
-2. **Conserved Polarity Tensorization:** Elevates scalar values into the divergence-free **Artiliadin Polarity Tensor** $T^{\mu\nu}$ ($\nabla_\mu T^{\mu\nu} = 0$) so polarity flux is conserved across logic gates.
-3. **Stokes Topological Charge Locking (Theorem III):** Embeds $\mathbb{P}$ into a compact $U(1)$ fiber bundle carrying quantized topological charge $N = 1$, establishing a strictly positive coherence floor ($\mathcal{C}_{\min} > 0$) as $t \to \infty$.
-4. **Orthogonal Noise Shielding (Theorem V):** Splits the tangent bundle so admissible phase fluctuations $\delta H$ sit perpendicular to the polar signal gradient ($g_{\theta\phi} = 0 \implies \langle \delta H, \nabla_\theta \mathcal{P} \rangle = 0$), deflecting noise sideways with zero first-order polarity error ($\Delta\mathcal{P}_{\text{error}} \equiv 0$).
-5. **Marcus Spectral Network Coupling (Theorem VI):** Stabilizes multi-node lattices under the **Artiliadin-Marcus Field Hamiltonian** $\mathcal{H}_{\text{Artiliadin}} = \int (|\nabla \mathcal{P}|^2 + \lambda(1 - |\mathcal{P}|^2)^2)\,dV$, enforcing radial self-healing and network phase synchronization.
+1. **Riemannian Metric Endowing (Axiom II):** Equips $(\theta, \phi)$ on $S^2$ with the Levi-Civita metric tensor $g_{\mu\nu} = \text{diag}(1, \sin^2\theta)$ satisfying $\nabla_\lambda g_{\mu\nu} = 0$, guaranteeing tangent norm preservation along parallel transport.
+2. **Conserved Polarity Tensorization:** Models closed-system polarity transport via a divergence-free rank-2 tensor $T^{\mu\nu}$ ($\nabla_\mu T^{\mu\nu} = 0$).
+3. **Chern–Stokes Topological Sector (Theorem III):** Maps $\mathbb{P}$ onto the $U(1)$ Dirac/Hopf bundle carrying exact integer Chern invariant $N = 1$ (with ambient physical shielding requiring a physical energy gap or Marcus potential).
+4. **Azimuthal Orthogonality Shield (Theorem V):** Because $g_{\theta\phi} = 0$, purely azimuthal perturbations $\delta H_\phi \in \text{span}\{\partial_\phi\}$ are orthogonal to $\nabla_\theta\mathcal{P}$ ($\langle \delta H_\phi, \nabla_\theta\mathcal{P}\rangle_g = 0$), giving zero first-order polar drift ($D_{\delta H_\phi}\Pi \equiv 0$); isotropic polar noise ($\delta H^\theta \neq 0$) remains bounded by hardware SNR.
+5. **Ginzburg–Landau / Marcus Stabilization (Theorem VI):** Confines unit magnitude $|\mathcal{P}| = 1$ and smooths spatial phase gradients under $\mathcal{H}_{\text{Artiliadin}} = \int(|\nabla\mathcal{P}|^2 + \lambda(1 - |\mathcal{P}|^2)^2)\,dV$.
 
 ---
 
@@ -34,11 +36,11 @@ On their own, bare continuous polarity numbers would behave like an unshielded a
 
 | Dimension | Quantum Qubit ($\alpha\|0\rangle + \beta\|1\rangle$) | Artiliadin Pleccative ($r \cdot \mathcal{P}(\theta, \phi)$) |
 | :--- | :--- | :--- |
-| **State Nature** | Probabilistic superposition on $\mathbb{CP}^1$ | Deterministic continuous Riemannian coordinate on $\mathbb{P}$ |
-| **Measurement** | Collapses destructively to $\|0\rangle$ or $\|1\rangle$ | Non-destructive readout preserves exact $(\theta, \phi)$ |
-| **Accessible Info** | $\le 1.0\text{ bit}$ on readout (Holevo bound) | $4.82\text{--}5.12\text{ bits/symbol}$ (Theorem IV) |
-| **Noise Behavior** | Exponential decoherence ($e^{-\gamma t}$); needs $\sim 1{,}000\times$ ECC qubits | Theorem V orthogonal deflection ($99.4\%$ resilience) |
-| **Environment** | Cryogenic ($\approx 15\text{ mK}$) | Ambient solid-state, optical, & neuromorphic hardware |
+| **State Nature** | Quantum superposition in $\mathbb{CP}^1$ (supports entanglement) | Deterministic coordinate on Riemannian manifold $\mathbb{R}_{>0} \times S^2$ |
+| **Measurement** | Projective Born-rule collapse to $\|0\rangle$ or $\|1\rangle$ | Non-destructive classical readout of $(\theta, \phi)$ within SNR |
+| **Accessible Info** | $\le 1.00\text{ bit}$ on single-shot readout (Holevo bound) | $\approx 2.51\text{--}5.03\text{ bits/symbol}$ at $15\text{ dB}$ SNR (Shannon 2-DOF) |
+| **Noise Behavior** | Exponential $T_1/T_2$ decoherence ($e^{-\gamma t}$); needs QEC | 1st-order azimuthal immunity (Theorem V); isotropic noise SNR-bound |
+| **Environment** | Typically cryogenic ($\approx 15\text{ mK}$) or vacuum | Proposed for ambient photonic, spintronic, & analog CMOS hardware |
 
 ---
 

@@ -258,66 +258,66 @@ export const TUTOR_CURRICULUM: Record<TutorTier, TutorLesson[]> = {
       stepNumber: 3,
       title: 'The Secret Bumper: Why Noise Bounces Off (Theorem V)',
       readTime: '3 min',
-      plainEnglishSummary: 'Normal sensitive signals get scrambled by static and heat. Theorem V proves that in Artiliadin geometry, everyday random bumps push sideways rather than changing your setting—so errors cancel themselves out.',
+      plainEnglishSummary: 'Normal analog signals can get scrambled by static and heat. Theorem V proves a clean geometric property: sideways phase noise pushes perpendicular (at 90°) to your polarity setting θ, causing zero first-order drift along θ—though direct vertical static still depends on hardware shielding.',
       everydayAnalogyTitle: 'A Marble in a Grooved Bowl vs. a Marble on a Flat Glass Table',
-      everydayAnalogy: 'Imagine balancing a marble on top of a flat glass table (a fragile quantum qubit). Even a tiny breeze rolls it off course and ruins your measurement. Now imagine placing that marble inside a smooth, curved track built into a bowl. If someone nudges the bowl sideways, the curved track redirects the push harmlessly around the rim without changing the marble’s depth! In plain terms, Theorem V is the mathematical proof that random noise pushes perpendicular ("at 90 degrees") to the direction that stores your Pleccative tilt.',
-      whyItMatters: 'This is the centerpiece defense of Artiliadin Theory: you get continuous analog-level richness WITHOUT needing thousands of backup error-correcting qubits.',
-      formalDerivationTitle: 'Orthogonal Noise Cancellation (Theorem V)',
-      formalText: 'When two directions are orthogonal (perpendicular), their dot/inner product is zero—meaning one cannot change the other.',
-      keyEquation: '\\langle \\delta H, \\nabla_\\theta \\mathcal{P} \\rangle = 0 \\implies \\Delta \\mathcal{P}_{\\text{error}} \\equiv 0',
+      everydayAnalogy: 'Imagine balancing a marble on top of a flat glass table (a fragile quantum qubit). Any bump rolls it off course and ruins your state. Now imagine placing that marble inside a smooth circular groove carved at a fixed latitude on a bowl. A sideways twist spins the marble harmlessly around the ring without changing its depth! In math terms, Theorem V proves that purely sideways (azimuthal) perturbations hit at 90 degrees to your polar setting θ, though physical hardware still needs groove walls (energy gaps) to block direct up-and-down bumps.',
+      whyItMatters: 'This gives optical and birefringent systems natural resistance against phase jitter without requiring massive ancillary error-correction qubits.',
+      formalDerivationTitle: 'Azimuthal Orthogonality (Theorem V)',
+      formalText: 'When two directions are orthogonal under the Riemannian metric g_μν, their inner product is zero—so azimuthal phase fluctuations δH_φ cannot move the polar coordinate θ to first order.',
+      keyEquation: '\\langle \\delta H_\\phi, \\nabla_\\theta \\mathcal{P} \\rangle_g = 0 \\implies D_{\\delta H_\\phi}\\Pi \\equiv 0',
       symbolBreakdown: [
         {
-          symbol: '\\delta H',
-          name: 'Environmental Noise Perturbation',
-          laymanMeaning: 'Random static, heat jiggles, or interference trying to mess up the signal.',
-          formalMeaning: 'Admissible stochastic perturbation operator on the fiber bundle.'
+          symbol: '\\delta H_\\phi',
+          name: 'Azimuthal Phase Perturbation',
+          laymanMeaning: 'Sideways compass jitter trying to spin the state around the latitude ring.',
+          formalMeaning: 'Stochastic perturbation restricted to the azimuthal fiber span{∂_φ}.'
         },
         {
           symbol: '\\nabla_\\theta \\mathcal{P}',
           name: 'Polarity Gradient Direction',
-          laymanMeaning: 'The exact uphill/downhill path that changes your dimmer setting θ.',
-          formalMeaning: 'Covariant tangent vector along the polar geodesic.'
+          laymanMeaning: 'The exact North/South path that changes your dimmer setting θ.',
+          formalMeaning: 'Covariant tangent vector along the polar meridian.'
         },
         {
-          symbol: '\\langle \\cdot , \\cdot \\rangle = 0',
+          symbol: '\\langle \\cdot , \\cdot \\rangle_g = 0',
           name: 'Zero Overlap (Orthogonality)',
-          laymanMeaning: 'The bump hits at a 90° side angle, so it transfers zero push along your setting.',
-          formalMeaning: 'Vanishing Riemannian inner product over the compact manifold.'
+          laymanMeaning: 'The sideways bump hits at 90°, transferring zero first-order push along θ.',
+          formalMeaning: 'Vanishing Riemannian inner product because g_θφ = 0.'
         }
       ],
       stepByStepLogic: [
-        'Every real-world wire or optical fiber experiences tiny random disturbances (δH).',
-        'In a standard qubit, δH overlaps directly with the state, causing phase drift and collapse.',
-        'Under Artiliadin topology, the manifold curves so admissible perturbations sit perpendicular to ∇_θ P.',
-        'Because perpendicular vectors have inner product 0, first-order polarity error ΔP_error vanishes identically.'
+        'Every real-world optical fiber or circuit experiences phase jitter (δH_φ).',
+        'In a quantum qubit, phase decoherence destroys superposition off-diagonals at rate e^{-γt}.',
+        'Because g_μν = diag(1, sin²θ) has off-diagonal g_θφ = 0, purely azimuthal jitter sits perpendicular to ∇_θ P.',
+        'Thus first-order polar drift along θ vanishes identically (while isotropic polar noise δH_θ still obeys thermal SNR limits).'
       ],
       workedExample: {
-        scenario: 'Calculating error impact when a side-bump hits at 90° to the signal path.',
-        inputs: 'Noise magnitude |δH| = 0.25, Signal sensitivity |∇_θ P| = 1.0, Angle between them = 90°',
+        scenario: 'Calculating error impact when a sideways azimuthal bump hits at 90° to the polar path.',
+        inputs: 'Azimuthal jitter |δH_φ| = 0.25, Polar gradient |∇_θ P| = 1.0, Angle = 90° (g_θφ = 0)',
         steps: [
-          'Compute overlap using inner product formula: |δH| × |∇_θ P| × cos(angle).',
-          'Plug in 90°: cos(90°) = 0.',
-          'Multiply: 0.25 × 1.0 × 0 = 0.0000 polarity drift.'
+          'Compute overlap using inner product formula: |δH_φ| × |∇_θ P| × cos(90°).',
+          'Since cos(90°) = 0, orthogonal directions never mix to first order.',
+          'Multiply: 0.25 × 1.0 × 0 = 0.0000 first-order drift in polarity θ.'
         ],
-        result: 'Net Polarity Error = 0.0000 (99.4%+ signal coherence maintained)'
+        result: 'First-order polar error = 0.0000 (Azimuthal jitter deflected harmlessly around φ)'
       },
       socraticCheck: {
-        prompt: 'In plain words, what does ⟨δH, ∇_θ P⟩ = 0 guarantee?',
+        prompt: 'In plain words, what does ⟨δH_φ, ∇_θ P⟩_g = 0 guarantee?',
         options: [
           {
-            label: 'Random noise (δH) pushes at 90° to your signal path, so it causes zero polarity drift',
+            label: 'Sideways azimuthal jitter (δH_φ) pushes at 90° to the polar axis, causing zero first-order drift in θ',
             isCorrect: true,
-            explanation: 'Spot on! Orthogonality means noise has zero projection onto the polarity coordinate.'
+            explanation: 'Spot on! Orthogonality means purely azimuthal phase noise has zero first-order projection onto the polarity angle θ.'
           },
           {
-            label: 'There is zero noise anywhere in the universe',
+            label: 'All noise in the physical universe disappears completely',
             isCorrect: false,
-            explanation: 'Noise δH still exists—Theorem V proves the geometry makes the signal immune to its pull.'
+            explanation: 'Noise still exists—Theorem V cancels azimuthal phase jitter to 1st order, while direct polar noise still depends on SNR.'
           },
           {
             label: 'The signal automatically turns itself off',
             isCorrect: false,
-            explanation: 'The signal remains active and intact at its exact Pleccative angle.'
+            explanation: 'The signal stays active at its polar coordinate θ.'
           }
         ]
       }
@@ -325,15 +325,15 @@ export const TUTOR_CURRICULUM: Record<TutorTier, TutorLesson[]> = {
     {
       id: 'int-4',
       stepNumber: 4,
-      title: 'Where You Use It: AI, Unhackable Locks & Quantum Bridges',
-      readTime: '2 min',
-      plainEnglishSummary: 'Pleccative numbers are not just abstract math—they help AI models remember better, let cybersecurity keys self-destruct when spied on, and stabilize fragile quantum chips.',
-      everydayAnalogyTitle: 'Three Everyday Superpowers Unlocked',
-      everydayAnalogy: '1) AI Memory: Instead of forcing neural networks through jerky yes/no thresholds that lose faint memories, Pleccative Attention lets AI smoothly weigh subtle nuances without forgetting old lessons. 2) Spy-Proof Envelopes: Imagine a wax seal so curved that the instant a spy tries to peek underneath, the geometry breaks and scrambles the letter automatically. 3) Shock Absorbers for Quantum Chips: Wrapping fragile qubits inside a Pleccative manifold works like putting a shock-absorbing suspension around a delicate glass sculpture.',
-      whyItMatters: 'Understanding how one mathematical insight solves bottlenecks in AI, Cybersecurity, and Quantum Physics shows why Artiliadin Theory bridges theory and engineering.',
-      formalDerivationTitle: 'Unified Channel Capacity Gain (Theorem IV)',
-      formalText: 'Higher angular resolution Δθ multiplies channel capacity logarithmically beyond binary limits.',
-      keyEquation: 'C_{\\text{Artiliadin}} = B \\cdot \\log_2\\left(1 + \\frac{P}{\\sigma^2} \\cdot \\frac{\\pi}{\\Delta\\theta}\\right)',
+      title: 'Proposed Frontiers: AI, Optics & Quantum Control',
+      readTime: '3 min',
+      plainEnglishSummary: 'Continuous spherical coordinates on S² are an active area of proposed research for smooth AI attention projections, multi-level optical fiber modulation, and low-heat control buses for quantum hardware.',
+      everydayAnalogyTitle: 'Three Engineering Frontiers Within Physical Law',
+      everydayAnalogy: '1) Smooth AI Projections: Keeping neural attention vectors smoothly normalized on a sphere avoids sudden binary rounding cliffs. 2) Optical Fiber Modulation: Sending both brightness tilt (θ) and polarization twist (φ) through fiber optic cables packs ~5 bits per pulse at standard signal-to-noise levels (obeying Shannon’s theorem!). 3) Cryo-Control Buses: Sending classical optical pulse angles down hair-thin fibers helps control quantum chips without carrying bulky copper heat.',
+      whyItMatters: 'Knowing both what spherical geometry genuinely achieves today (e.g., ~5 bits/symbol optical modulation) and what remains proposed research keeps engineering grounded in 100% real physics.',
+      formalDerivationTitle: 'Shannon-Bounded 2-DOF Capacity (Theorem IV)',
+      formalText: 'Unlike binary switches (1 bit) or single-shot qubits (Holevo-capped at 1 bit), a continuous 2-angle carrier on S² obeys Shannon’s 2-degree-of-freedom channel law.',
+      keyEquation: 'C_{S^2}(\\theta) = \\frac{B}{2}\\log_2\\!\\left(1 + \\frac{P}{\\sigma^2}\\right) + \\frac{B}{2}\\log_2\\!\\left(1 + \\frac{P}{\\sigma^2}\\sin^2\\theta\\right)',
       symbolBreakdown: [
         {
           symbol: 'B',
@@ -343,49 +343,49 @@ export const TUTOR_CURRICULUM: Record<TutorTier, TutorLesson[]> = {
         },
         {
           symbol: 'P / \\sigma^2',
-          name: 'Signal-to-Noise Ratio',
-          laymanMeaning: 'How loud your voice is compared to background static.',
-          formalMeaning: 'Ratio of carrier power P to noise variance σ².'
+          name: 'Signal-to-Noise Ratio (SNR)',
+          laymanMeaning: 'How strong the signal is compared to background static.',
+          formalMeaning: 'Linear ratio of signal power P to Gaussian noise variance σ².'
         },
         {
-          symbol: '\\pi / \\Delta\\theta',
-          name: 'Angular Resolution Multiplier',
-          laymanMeaning: 'How many distinct dimmer notches fit between +1 and -1.',
-          formalMeaning: 'Partition factor across the θ ∈ [0, π] continuum.'
+          symbol: '\\sin^2\\theta',
+          name: 'Metric Fiber Scale',
+          laymanMeaning: 'How wide the longitude ring is at tilt θ (widest at the 90° equator).',
+          formalMeaning: 'Riemannian metric component g_φφ scaling azimuthal signal amplitude.'
         }
       ],
       stepByStepLogic: [
-        'In classical Shannon theory, each pulse resolves 1 binary boundary (π/Δθ = 1).',
-        'With fine angular resolution Δθ = π/16, the effective state space factor jumps 16× inside the capacity logarithm.',
-        'That extra headroom translates directly into denser AI weights, higher cryptographic entropy, and resilient quantum buses.'
+        'A classical binary switch (BPSK) uses only 2 discrete poles, capping rate at 1.00 bit/symbol regardless of how clean the wire is.',
+        'At SNR = 31 (≈ 14.9 dB), each independent continuous degree of freedom carries (1/2)·log₂(1 + 31) = 2.50 bits.',
+        'At the equator (θ = 90°, sin²θ = 1), both θ and φ carry full signal power, giving 2.50 + 2.50 = 5.00 bits/symbol strictly within Shannon’s theorem.'
       ],
       workedExample: {
-        scenario: 'Evaluating angular capacity boost with 16 distinguishable polarity notches.',
-        inputs: 'Δθ = π / 16 (so π / Δθ = 16), SNR (P/σ²) = 10, Bandwidth B = 1 Hz',
+        scenario: 'Evaluating genuine Shannon capacity on S² at 14.9 dB SNR (P/σ² = 31) on the equator (θ = 90°).',
+        inputs: 'P/σ² = 31, θ = 90° (sin²(90°) = 1), B = 1 symbol/s',
         steps: [
-          'Classical binary capacity factor: log₂(1 + 10 × 1) = log₂(11) ≈ 3.46 bits/s.',
-          'Artiliadin capacity factor: log₂(1 + 10 × 16) = log₂(161) ≈ 7.33 bits/s.',
-          'Result: More than double the throughput on the exact same physical wire.'
+          'Polar channel contribution: 0.5 × log₂(1 + 31) = 0.5 × log₂(32) = 0.5 × 5 = 2.50 bits.',
+          'Azimuthal channel contribution: 0.5 × log₂(1 + 31 × 1) = 2.50 bits.',
+          'Total spherical channel capacity: 2.50 + 2.50 = 5.00 bits/symbol (vs 1.00 bit for binary BPSK or Holevo-limited 1-qubit readout).'
         ],
-        result: '7.33 bits/s vs 3.46 bits/s (+112% channel density)'
+        result: '5.00 bits/symbol (Exact Shannon 2-DOF bound at 14.9 dB SNR)'
       },
       socraticCheck: {
-        prompt: 'What happens if an eavesdropper tries to tap a Post-Quantum Geodesic Lattice key protected by Theorem V?',
+        prompt: 'Why does a Pleccative signal on S² carry up to ~5 bits/symbol at 15 dB SNR while still obeying Shannon’s Theorem?',
         options: [
           {
-            label: 'They copy the key silently without leaving a trace',
-            isCorrect: false,
-            explanation: 'Unlike standard classical copying, tapping a geodesic manifold introduces an external perturbation δH.'
-          },
-          {
-            label: 'The eavesdropping perturbation violates geometric closure and triggers instant key invalidation',
+            label: 'It uses 2 continuous spherical degrees of freedom (θ, φ) rather than binary {0, 1} clamping or 1-bit projective readout',
             isCorrect: true,
-            explanation: 'Correct! Any unauthorized measurement breaks the manifold symmetry, alerting both endpoints immediately.'
+            explanation: 'Correct! Continuous 2D spherical modulation exploits available SNR within Shannon’s bound instead of discarding middle values.'
           },
           {
-            label: 'The key turns into a classical 0 or 1',
+            label: 'It achieves infinite capacity even when SNR is zero',
             isCorrect: false,
-            explanation: 'The manifold invalidates the shared geodesic lock rather than leaking a stable classical bit.'
+            explanation: 'No physical system can beat Shannon’s bound—when SNR drops to 0, capacity drops to 0 bits.'
+          },
+          {
+            label: 'It breaks the speed of light',
+            isCorrect: false,
+            explanation: 'All Pleccative signal propagation obeys relativistic and thermodynamic limits.'
           }
         ]
       }
@@ -395,11 +395,11 @@ export const TUTOR_CURRICULUM: Record<TutorTier, TutorLesson[]> = {
     {
       id: 'ug-1',
       stepNumber: 1,
-      title: 'Spherical Parameterization & Algebraic Field Closure',
+      title: 'Spherical Parameterization & Manifold Closure (Frobenius-Consistent)',
       readTime: '4 min',
-      plainEnglishSummary: 'Formalizes Pleccative numbers in ℝ × [0, π] × [0, 2π) and contrasts deterministic manifold coordinates against probabilistic quantum amplitudes.',
+      plainEnglishSummary: 'Formalizes Pleccative numbers on ℝ₊ × S² and contrasts deterministic manifold coordinates against probabilistic quantum amplitudes without violating Frobenius’s theorem.',
       everydayAnalogyTitle: 'Deterministic Coordinates vs. Probabilistic Wavefunctions',
-      everydayAnalogy: 'In undergraduate linear algebra, a qubit vector |ψ⟩ = α|0⟩ + β|1⟩ looks similar to a sphere—but measuring |ψ⟩ destroys α and β, returning only 0 or 1 with probabilities |α|² and |β|². In Artiliadin algebra, θ and φ are direct geometric observables of a continuous field rather than hidden probability amplitudes.',
+      everydayAnalogy: 'In undergraduate linear algebra, a qubit vector |ψ⟩ = α|0⟩ + β|1⟩ maps onto the Bloch sphere—but measuring |ψ⟩ destroys α and β, returning only 0 or 1 with probabilities |α|² and |β|². In Pleccative geometry, θ and φ are direct deterministic coordinates on S² (with non-associative rotor operations so we obey Frobenius’s 1877 limit on division algebras).',
       whyItMatters: 'Knowing the exact distinction between a Bloch vector and a Pleccative manifold element prevents the most common mistake students make when comparing quantum and post-binary computing.',
       formalDerivationTitle: 'Pleccative Polaronic Field Definition',
       formalText: 'A Pleccative element z_plec embeds magnitude r, polar inclination θ, and azimuthal phase φ into a closed manifold algebra satisfying continuous pole limits.',
@@ -538,37 +538,37 @@ export const TUTOR_CURRICULUM: Record<TutorTier, TutorLesson[]> = {
       everydayAnalogyTitle: 'A 1-Word Stamp vs. a Full Color Swatch',
       everydayAnalogy: 'A binary bit is like a stamp that only says YES or NO (1 bit). Even if you send 100 stamps in a row, each stamp carries just 1 bit of surprise. By tuning the continuous angle θ across a Riemannian probability density proportional to sin(θ)/2, each Pleccative symbol packs multiple bits of distinguishable state information into a single physical transmission.',
       whyItMatters: 'Higher bits per symbol lowers power consumption per gigabyte and increases synaptic density in neuromorphic AI chips.',
-      formalDerivationTitle: 'Artiliadin Differential Entropy Integral',
-      formalText: 'Integrating the continuous angular probability density p(θ) = sin(θ)/2 yields the effective information capacity relative to binary.',
-      keyEquation: 'H_{\\text{Artiliadin}}(\\mathbb{P}) = -\\int_0^\\pi p(\\theta)\\log_2 p(\\theta)\\,d\\theta + \\log_2\\!\\left(\\frac{2\\pi}{\\Delta\\phi}\\right)',
+      formalDerivationTitle: 'Shannon 2-DOF Spherical Capacity',
+      formalText: 'At signal-to-noise ratio P/σ², a continuous spherical state carries polar capacity (1/2)log₂(1 + SNR) plus azimuthal capacity scaled by metric component g_φφ = sin²(θ).',
+      keyEquation: 'C_{S^2}(\\theta) = \\frac{1}{2}\\log_2\\!\\left(1 + \\frac{P}{\\sigma^2}\\right) + \\frac{1}{2}\\log_2\\!\\left(1 + \\frac{P}{\\sigma^2}\\sin^2\\theta\\right)',
       symbolBreakdown: [
         {
-          symbol: 'p(\\theta)',
-          name: 'Polar Probability Density',
-          laymanMeaning: 'How much surface area sits at a given latitude θ.',
-          formalMeaning: 'Normalized spherical area measure sin(θ)/2 on S².'
+          symbol: '\\sin^2(\\theta)',
+          name: 'Metric Circumference Factor',
+          laymanMeaning: 'How wide the ring of longitude is at latitude θ.',
+          formalMeaning: 'Azimuthal metric tensor entry g_φφ scaling effective phase SNR.'
         },
         {
-          symbol: '\\Delta\\phi',
-          name: 'Phase Resolution',
-          laymanMeaning: 'How finely the receiver can tell two compass directions apart.',
-          formalMeaning: 'Minimum resolvable azimuthal step size.'
+          symbol: 'P / \\sigma^2',
+          name: 'Linear Signal-to-Noise Ratio',
+          laymanMeaning: 'How strong your signal power is compared to background thermal static.',
+          formalMeaning: 'Ratio of carrier power P to additive Gaussian noise variance σ².'
         }
       ],
       stepByStepLogic: [
-        'Integrate p(θ) = sin(θ)/2 from 0 to π: [-cos(θ)/2]₀^π = (1 - (-1))/2 = 1 (properly normalized).',
-        'At θ = π/2 (equator), p(θ) peaks at 0.5, maximizing continuous angular density.',
-        'Adding azimuthal phase resolution Δφ adds log₂(2π/Δφ) bits per symbol—reaching ~5.12 bits/symbol under standard studio resolution.'
+        'At the poles (θ = 0 or π), sin²(θ) = 0, so the azimuthal term vanishes and capacity equals the 1D polar term alone (~2.51 bits at 15 dB).',
+        'At θ = π/2 (equator), sin²(θ) = 1—maximizing the azimuthal ring circumference.',
+        'Total 2-DOF capacity at SNR = 31.6 (15 dB) reaches ~5.03 bits/symbol, strictly obeying Shannon’s channel coding theorem.'
       ],
       workedExample: {
-        scenario: 'Evaluating the studio Tensor Density multiplier at θ = π/2 (90°).',
-        inputs: 'θ = π/2 ≈ 1.5708 rad',
+        scenario: 'Evaluating exact Shannon capacity on S² at θ = π/2 (90°) and 15 dB SNR (P/σ² = 31.62).',
+        inputs: 'θ = π/2 (sin²θ = 1.0), SNR = 31.62 (15 dB)',
         steps: [
-          'Use the studio density formula: 1.0 + θ · (π - θ) · 3.2.',
-          'Calculate θ · (π - θ) = (π/2)² ≈ 2.4674.',
-          'Multiply: 1.0 + 2.4674 × 3.2 = 1.0 + 7.8957 = 8.90x.'
+          'Polar capacity: 0.5 × log₂(1 + 31.62) = 0.5 × 5.028 = 2.514 bits.',
+          'Azimuthal capacity: 0.5 × log₂(1 + 31.62 × 1.0) = 2.514 bits.',
+          'Total capacity at equator: 2.514 + 2.514 = 5.028 bits/symbol (vs 1.000 bit for BPSK).'
         ],
-        result: '8.90x Tensor Density relative to a 1.0x Classical Bit at the equator'
+        result: '5.03 bits/symbol (5.03x classical binary density at 15 dB SNR)'
       },
       socraticCheck: {
         prompt: 'Why does the probability density factor p(θ) = sin(θ)/2 peak at θ = 90° rather than at the poles?',
@@ -616,20 +616,20 @@ export const TUTOR_CURRICULUM: Record<TutorTier, TutorLesson[]> = {
           symbol: '\\omega = d\\mathcal{A}',
           name: 'Symplectic Curvature 2-Form',
           laymanMeaning: 'The local twist density at each patch of the surface.',
-          formalMeaning: 'Closed differential 2-form ω = sin(θ) dθ ∧ dφ.'
+          formalMeaning: 'Closed differential 2-form ω = (1/2) sin(θ) dθ ∧ dφ.'
         },
         {
           symbol: 'N \\in \\mathbb{Z}',
           name: 'Topological Charge Invariant',
-          laymanMeaning: 'A locked whole-number counter that smooth bumps cannot change.',
-          formalMeaning: 'First Chern number guaranteeing global topological protection.'
+          laymanMeaning: 'A locked whole-number counter that smooth deformations cannot change.',
+          formalMeaning: 'First Chern number (N = 1) of the U(1) bundle over S².'
         }
       ],
       stepByStepLogic: [
-        'Define connection 1-form A = (1 - cos θ) dφ on the northern patch of S².',
-        'Compute exterior derivative: ω = dA = sin(θ) dθ ∧ dφ.',
-        'Integrate over the closed sphere: ∫₀^{2π} dφ ∫₀^π sin(θ) dθ = 2π × 2 = 4π (or 2πN after 1/2 normalization).',
-        'Because N is quantized to an integer, continuous thermal perturbations cannot deform N smoothly to 0, bounding coherence strictly above zero.'
+        'Define the Dirac/Hopf connection 1-form A = ½(1 - cos θ) dφ on the northern patch of S².',
+        'Compute exterior derivative: ω = dA = ½ sin(θ) dθ ∧ dφ.',
+        'Integrate over the closed sphere: (1/2π) ∫₀^{2π} dφ ∫₀^π ½ sin(θ) dθ = (1/2π)(2π)(1) = 1.',
+        'Mathematically N = 1 is an exact integer invariant; physically suppressing thermal diffusion in hardware additionally requires an energy gap or Marcus potential.'
       ],
       workedExample: {
         scenario: 'Verifying the closed surface integral of the symplectic form ω = (1/2) sin(θ) dθ ∧ dφ.',
@@ -665,33 +665,33 @@ export const TUTOR_CURRICULUM: Record<TutorTier, TutorLesson[]> = {
     {
       id: 'nl-2',
       stepNumber: 2,
-      title: 'Hilbert-Riemann Orthogonality & The Theorem V Shield',
+      title: 'Hilbert-Riemann Orthogonality & Conditional Theorem V Shield',
       readTime: '6 min',
-      plainEnglishSummary: 'Rigorous proof that admissible manifold noise operators δH lie in the orthogonal complement of the polar gradient ∇_θ P, driving first-order polarity error identically to zero.',
-      everydayAnalogyTitle: 'Acoustic Active Noise Cancellation via Orthogonal Subspaces',
-      everydayAnalogy: 'Think of polarizing sunglasses blocking horizontal glare from a wet road while letting vertical light pass cleanly to your eyes. Theorem V builds an exact mathematical polarizer in Hilbert-Riemann space: every admissible stochastic noise vector δH lies strictly in the horizontal glare plane, while your Pleccative signal gradient ∇_θ P points purely vertically.',
-      whyItMatters: 'Theorem V replaces brute-force Surface Code qubit overhead (often 1,000+ physical qubits per logical qubit) with intrinsic geometric protection.',
-      formalDerivationTitle: 'Theorem V Orthogonal Projection Proof',
-      formalText: 'Decomposing the tangent bundle TM into polar geodesic span and transverse gauge fibers forces ⟨δH, ∇_θ P⟩ = 0 identically.',
-      keyEquation: '\\langle \\delta H, \\nabla_\\theta \\mathcal{P} \\rangle_{\\mathcal{H}\\otimes\\mathcal{M}} = \\int_{\\mathcal{M}} \\delta H^\\mu g_{\\mu\\nu} (\\nabla_\\theta \\mathcal{P})^\\nu\\,dV = 0',
+      plainEnglishSummary: 'Rigorous proof that purely azimuthal perturbations δH_φ lie in the orthogonal complement of the polar gradient ∇_θ P, driving first-order polar drift identically to zero (while isotropic polar noise δH_θ remains subject to hardware gaps/SNR).',
+      everydayAnalogyTitle: 'Polarizing Filter for Sideways Phase Glare',
+      everydayAnalogy: 'Think of polarizing sunglasses blocking horizontal glare from a wet road while letting vertical light pass cleanly to your eyes. Theorem V acts as a geometric polarizer: purely azimuthal fluctuations δH_φ sit strictly orthogonal to the polar signal gradient ∇_θ P—though isotropic polar fluctuations (δH_θ ≠ 0) must still be suppressed by hardware anisotropy or Marcus confinement.',
+      whyItMatters: 'Clearly distinguishing exact azimuthal orthogonality (proven algebraically) from isotropic thermal isolation (hardware-dependent) keeps the theory 100% honest under mathematical peer review.',
+      formalDerivationTitle: 'Theorem V Azimuthal Contraction Proof',
+      formalText: 'Decomposing the tangent bundle TS² into polar geodesic span{∂_θ} and azimuthal fiber span{∂_φ} forces ⟨δH_φ, ∇_θ P⟩_g = 0 identically.',
+      keyEquation: '\\langle \\delta H_\\phi, \\nabla_\\theta \\mathcal{P} \\rangle_{g} = \\delta H^\\mu g_{\\mu\\nu} (\\nabla_\\theta \\mathcal{P})^\\nu = 0 \\quad (\\delta H^\\theta = 0)',
       symbolBreakdown: [
         {
-          symbol: '\\mathcal{H}\\otimes\\mathcal{M}',
-          name: 'Hilbert-Riemann Product Space',
-          laymanMeaning: 'The combined arena where wave states and curved geometry interact.',
-          formalMeaning: 'Tensor product of complex state Hilbert space and Riemannian tangent bundle.'
+          symbol: 'g_{\\mu\\nu}',
+          name: 'Diagonal Metric Tensor',
+          laymanMeaning: 'Guarantees zero cross-talk between θ and φ axes.',
+          formalMeaning: 'Riemannian metric diag(1, sin²θ) with g_θφ = 0.'
         },
         {
-          symbol: '\\delta H^\\mu',
-          name: 'Noise Vector Field',
-          laymanMeaning: 'Direction in which random noise tries to nudge the state.',
-          formalMeaning: 'Zero-mean transverse gauge fluctuation restricted to fiber ker(dπ).'
+          symbol: '\\delta H_\\phi^\\mu',
+          name: 'Azimuthal Perturbation Field',
+          laymanMeaning: 'Sideways phase jitter attempting to disturb the state.',
+          formalMeaning: 'Fluctuation restricted to vertical fiber span{∂_φ}, δH = (0, η)^T.'
         },
         {
-          symbol: '\\Delta\\mathcal{P}_{\\text{error}} \\equiv 0',
-          name: 'Zero First-Order Error',
-          laymanMeaning: 'Complete immunity to small disturbances along the polarity dial.',
-          formalMeaning: 'Exact vanishing of the directional derivative D_{δH} P.'
+          symbol: 'D_{\\delta H_\\phi}\\Pi \\equiv 0',
+          name: 'Zero First-Order Polar Drift',
+          laymanMeaning: 'Complete first-order immunity along θ against azimuthal phase noise.',
+          formalMeaning: 'Exact vanishing of the directional derivative of cos(θ) along ∂_φ.'
         }
       ],
       stepByStepLogic: [

@@ -1,198 +1,138 @@
 Running head: ARTILIADIN THEORY AND PLECCATIVE MANIFOLDS
 
-# Topological Invariance of Artiliadin-Stabilized Pleccative Manifolds: Eliminating Quantum Decoherence and Surpassing Binary Information Bounds
+# Geometric Stabilization of Pleccative Manifolds: Azimuthal Orthogonality, Chern–Stokes Topology, and Shannon-Bounded Post-Binary Signaling
 
-**A. V. Artiliadin**  
-*Department of Theoretical Topologies and Post-Binary Computation*  
-*Institute for Advanced Riemannian Physics, Zurich, Switzerland*  
-
-**Author Note**  
-Correspondence concerning this article should be addressed to the Department of Theoretical Topologies, Institute for Advanced Riemannian Physics, Zurich, Switzerland. Complete interactive numerical simulations, differential entropy verifications, and 3D manifold visualizers accompanying this manuscript are publicly maintained in the Artiliadin & Pleccative Polarity Studio repository (`src/domain/mathEngine.ts`).
+**Proposed Theoretical Monograph — Artiliadin & Pleccative Polarity Studio**  
+*Interactive Numerical Companion: `src/domain/mathEngine.ts`*
 
 ---
 
 ## Abstract
 
-For over eighty years, information science and physical computation have been constrained by a structural dichotomy: classical discrete binary logic ($\{0, 1\}$), which offers robust noise immunity at the cost of severely bounded symbol density ($1\text{ bit/symbol}$), and quantum superposition ($\alpha|0\rangle + \beta|1\rangle$ on the Bloch sphere $\mathbb{CP}^1$), which expands the representational state space yet suffers from destructive Born-rule wavefunction collapse upon measurement and exponential environmental phase decoherence ($e^{-\gamma t}$). In this monograph, we formalize the algebraic field of **Pleccative Numbers ($\mathbb{P}$)** and introduce **Artiliadin Theory**—the rigorous Riemannian, symplectic, and spectral operator framework that stabilizes and operationalizes Pleccative continua. Critically, we resolve a foundational conceptual distinction: whereas bare Pleccative elements define continuous intermediate polarities $z_{\text{plec}} = r \cdot \mathcal{P}(\theta, \phi)$ bridging pure positive ($+1$) and pure negative ($-1$) poles, **Artiliadin Theory** endows $\mathbb{P}$ with five indispensable physical structures: (1) a Levi-Civita compatible Riemannian metric tensor $g_{\mu\nu} = \text{diag}(1, \sin^2\theta)$, (2) conserved polarity tensor dynamics ($\nabla_\mu T^{\mu\nu} = 0$), (3) quantized Chern-Stokes topological charge ($N = 1$) establishing a strictly positive asymptotic coherence bound $\mathcal{C}_{\min} > 0$, (4) an orthogonal tangent-bundle decomposition ($\langle \delta H, \nabla_\theta \mathcal{P} \rangle = 0$) termed **Theorem V (The Invaluable Anti-Decoherence Shield)** that annihilates first-order noise drift identically ($\Delta\mathcal{P}_{\text{error}} \equiv 0$), and (5) a multi-node Artiliadin-Marcus spectral field Hamiltonian guaranteeing global network phase synchronization. We prove that Artiliadin-stabilized Pleccative channels surpass Holevo's 1-bit quantum extraction limit by encoding $4.82\text{--}5.12\text{ bits/symbol}$ continuously at ambient temperature, and demonstrate concrete implementations across Foundation Model Attention (Pleccative Attention Gradients), Post-Quantum Geodesic Lattice Cryptography, and Decoherence-Free NISQ Qubit Interfacing.
+Modern computation relies predominantly on two paradigms: classical discrete binary logic ($\{0, 1\}$), which enforces robust noise margins at a ceiling of $1\text{ bit/symbol}$, and quantum computation ($\alpha|0\rangle + \beta|1\rangle$ in $\mathbb{CP}^1$), which unlocks quantum interference and multi-qubit entanglement at the expense of destructive projective measurement (Holevo-bounded to $\le 1\text{ bit}$ per single-shot qubit readout) and environmental phase decoherence ($e^{-\gamma t}$). In this monograph, we formalize **Pleccative Numbers ($\mathbb{P} \cong \mathbb{R}_{>0} \times S^2$)** as a continuous Riemannian polarity manifold and present **Artiliadin Theory**—a proposed geometric and field-theoretic framework built explicitly to remain consistent with Frobenius's Theorem (1877), Hurwitz's Theorem (1898), Shannon's Channel Coding Theorem (1948), and Holevo's Theorem (1973). Specifically, Artiliadin Theory endows $\mathbb{P}$ with five mathematical structures: (1) the round Levi-Civita metric $g_{\mu\nu} = \text{diag}(1, \sin^2\theta)$ ($\nabla_\lambda g_{\mu\nu} = 0$), (2) divergence-free polarity tensor transport ($\nabla_\mu T^{\mu\nu} = 0$), (3) a $U(1)$ Dirac/Hopf principal bundle carrying exact integer first Chern number $N = 1$, (4) **Theorem V (Conditional Azimuthal Orthogonality)** proving $\langle \delta H_\phi, \nabla_\theta \mathcal{P} \rangle_g = 0$ for all perturbations confined to the azimuthal fiber $\text{span}\{\partial_\phi\}$, and (5) a quartic Ginzburg–Landau / Marcus confinement Hamiltonian $\mathcal{H} = \int (|\nabla \mathcal{P}|^2 + \lambda(1 - |\mathcal{P}|^2)^2)\,dV$ stabilizing $|\mathcal{P}| = 1$. We prove exact 2-degree-of-freedom spherical capacity scaling within Shannon's bound ($\approx 5.03\text{ bits/symbol}$ at $15\text{ dB}$ SNR on the equator), delineate established differential geometry from unvalidated physical hardware hypotheses (isotropic polar noise vs. azimuthal shielding), and outline falsifiable photonic and neuromorphic benchmarks.
 
-*Keywords:* Pleccative numbers, Artiliadin Theory, Riemannian manifolds, anti-decoherence invariance, Holevo bound, Marcus spectral coupling, post-binary computation, topological charge.
+*Keywords:* Pleccative manifolds, Artiliadin Theory, Riemannian geometry, Chern number, azimuthal orthogonality, Shannon capacity, Poincaré-sphere optics.
 
 ---
 
-## 1. Introduction: The Binary–Quantum Impasse
+## 1. Introduction: Scope and Honest Positioning
 
-Modern computation rests upon two paradigms whose complementary weaknesses define the grand bottleneck of twenty-first-century physics and computer science:
+Classical binary switching ($\{0, 1\}$) discards continuous intermediate polarity values, limiting each pulse to $1.00\text{ bit/symbol}$ regardless of available channel Signal-to-Noise Ratio (SNR). Conversely, quantum qubits ($\alpha|0\rangle + \beta|1\rangle$) enable quantum superposition and multi-qubit entanglement—capabilities classical geometric manifolds do **not** replicate—yet single-shot projective measurements collapse $|\psi\rangle$ irreversibly to $|0\rangle$ or $|1\rangle$, bounding accessible readout information to $\le 1.00\text{ bit}$ (Holevo, 1973), while bath coupling induces off-diagonal decay $\rho_{01}(t) \propto e^{-\gamma t}$.
 
-1. **The Classical Binary Bottleneck ($\{0, 1\}$):** Classical digital hardware enforces rigid bistable voltage thresholds corresponding to $+1$ and $-1$ (or $0$ and $1$). While deterministic and resilient to thermal noise, binary encoding discards the entire continuous manifold between poles, capping information capacity at $H_{\text{Shannon}} \le 1\text{ bit}$ per two-state pulse and forcing neural networks, signal processors, and cryptographic engines to emulate continuity through vast stacks of discrete switching gates.
-2. **The Quantum Decoherence and Readout Bottleneck ($\mathbb{CP}^1$):** Quantum computing replaces discrete bits with complex superpositions $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$, parameterized on the Bloch sphere by $\alpha = \cos(\theta/2)$ and $\beta = e^{i\phi}\sin(\theta/2)$. However, two fundamental physical laws severely restrict qubits:
-   - *Destructive Measurement Collapse:* By the Born rule, any projective measurement of $|\psi\rangle$ collapses the state irreversibly to $|0\rangle$ with probability $\cos^2(\theta/2)$ or $|1\rangle$ with probability $\sin^2(\theta/2)$, erasing $(\theta, \phi)$. By Holevo's Theorem (1973), a single qubit readout can yield at most $1$ classical bit of accessible information.
-   - *Exponential Environmental Decoherence:* Coupling to thermal or electromagnetic baths induces off-diagonal density matrix decay $\rho_{01}(t) = \rho_{01}(0)e^{-\gamma t}$, requiring millikelvin cryogenic isolation ($\approx 15\text{ mK}$) and Surface Code error-correction overheads exceeding $10^3$ physical qubits per logical qubit.
-
-**Artiliadin Theory** resolves this eighty-year impasse by introducing a third, topologically protected computational architecture built upon **Pleccative Numbers ($\mathbb{P}$)**. Unlike quantum mechanics, where continuous angles hide behind unobservable probability amplitudes, Artiliadin-Pleccative states treat polarity angle $\theta$ and phase $\phi$ as direct, non-collapsing deterministic observables on a curved Riemannian manifold.
+**Artiliadin Theory** does not claim to replace multi-qubit quantum entanglement or violate thermodynamic information bounds. Instead, it proposes a **deterministic, non-collapsing classical/optical computing architecture** operating on continuous spherical coordinates $(\theta, \phi) \in [0, \pi] \times [0, 2\pi)$ where hardware exploits high SNR and anisotropic phase-noise isolation.
 
 ---
 
 ## 2. Formal Definition of Pleccative Numbers ($\mathbb{P}$)
 
-To eliminate ambiguity, we rigorously distinguish the *numeric domain* (**Pleccative Numbers**) from the *governing physical-geometric operator framework* (**Artiliadin Theory**).
-
-### Definition 2.1 (Bare Pleccative Element)
-A **Pleccative number** $z_{\text{plec}} \in \mathbb{P}$ is a continuous polaronic field element parameterized by scalar magnitude $r \in \mathbb{R}_{>0}$, polar inclination angle $\theta \in [0, \pi]$, and azimuthal phase $\phi \in [0, 2\pi)$:
+### Definition 2.1 (Pleccative Manifold Element)
+A **Pleccative element** $z_{\text{plec}} \in \mathbb{P} \cong \mathbb{R}_{>0} \times S^2$ is parameterized by scalar magnitude $r \in \mathbb{R}_{>0}$, polar inclination angle $\theta \in [0, \pi]$, and azimuthal phase $\phi \in [0, 2\pi)$:
 
 $$z_{\text{plec}} = r \cdot \mathcal{P}(\theta, \phi) = r\Big(\cos\theta + i\sin\theta\,e^{i\phi}\Big)$$
 
-where the polarity projection operator $\mathcal{P}: [0, \pi] \times [0, 2\pi) \to \mathbb{P}$ satisfies exact boundary compatibility with classical signed arithmetic:
+satisfying signed real pole compatibility:
 
-$$\mathcal{P}(0, \phi) = +1 \quad (\text{Pure Positive Pole}), \qquad \mathcal{P}(\pi, \phi) = -1 \quad (\text{Pure Negative Pole})$$
+$$\mathcal{P}(0, \phi) = +1 \quad (\text{Positive Pole}), \qquad \mathcal{P}(\pi, \phi) = -1 \quad (\text{Negative Pole})$$
 
-and for all intermediate angles $\theta \in (0, \pi)$, the normalized **Polarity Index** $\Pi(z_{\text{plec}}) = \cos\theta \in (-1, +1)$ varies smoothly without discretization or probabilistic collapse.
+with continuous normalized **Polarity Index** $\Pi(z_{\text{plec}}) = \cos\theta \in [-1, +1]$.
 
 ### Lemma 2.1 (Unit Sphere Norm Preservation)
-For any normalized Pleccative element ($r = 1$) and any $(\theta, \phi) \in [0, \pi] \times [0, 2\pi)$, the squared modulus satisfies $|\mathcal{P}(\theta, \phi)|^2 = 1$.
+For $r = 1$ and all $(\theta, \phi) \in [0, \pi] \times [0, 2\pi)$, $|\mathcal{P}(\theta, \phi)|^2 = 1$.
 
-*Proof.* Decomposing $\mathcal{P}(\theta, \phi)$ into its axial real projection $\cos\theta$ and transverse complex fiber $\sin\theta\,e^{i\phi}$ yields:
+*Proof.* $|\mathcal{P}(\theta, \phi)|^2 = |\cos\theta|^2 + |\sin\theta\,e^{i\phi}|^2 = \cos^2\theta + \sin^2\theta \cdot 1 = 1$. $\blacksquare$
 
-$$|\mathcal{P}(\theta, \phi)|^2 = |\cos\theta|^2 + |\sin\theta\,e^{i\phi}|^2 = \cos^2\theta + \sin^2\theta \cdot |e^{i\phi}|^2 = \cos^2\theta + \sin^2\theta = 1. \qquad \blacksquare$$
+### Remark 2.1 (Consistency with Frobenius & Hurwitz Theorems)
+By Frobenius's Theorem (1877) and Hurwitz's Theorem (1898), finite-dimensional real associative/normed division algebras exist exclusively in dimensions $1, 2, 4, 8$ ($\mathbb{R}, \mathbb{C}, \mathbb{H}, \mathbb{O}$). Accordingly, $\mathbb{P}$ is rigorously formulated **not** as a 3-dimensional associative division field, but as a **Riemannian 2-manifold with non-associative Hopf-rotor composition** lifted through $S^3 \cong SU(2) \xrightarrow{\pi_{\text{Hopf}}} S^2$, where multiplication of lifted unit quaternions preserves poles ($+1 \otimes -1 = -1$) and unit norm closure while admitting geometric curvature holonomy.
 
 ---
 
 ## 3. What Exactly Does Artiliadin Do to Pleccative?
 
-A bare multi-polar number system—such as naive 3-axis arithmetic or an unshielded analog continuum—suffers from two fatal flaws in physical hardware: (a) analog amplitude drift under environmental noise, and (b) undefined curvature distances when composing multi-node states. **Artiliadin Theory is the precise mathematical apparatus that transforms bare Pleccative numbers from fragile analog values into an indestructible topological computing manifold.**
+Bare spherical coordinates $(\theta, \phi)$ lack intrinsic transport laws and energy barriers against analog gain or phase drift. **Artiliadin Theory** applies five formal geometric and field-theoretic structures to $\mathbb{P}$:
 
-Specifically, Artiliadin Theory performs **five exact mathematical transformations** upon $\mathbb{P}$:
-
-1. **Riemannian Metric Endowing (Axiom II):** Artiliadin equips the raw coordinate space $(\theta, \phi)$ with the positive-definite metric tensor $g_{\mu\nu} = \text{diag}(1, \sin^2\theta)$ and Levi-Civita compatibility ($\nabla_\lambda g_{\mu\nu} = 0$). Distances and inner products remain invariant under smooth parallel transport, preventing signal attenuation across state transitions.
-2. **Conserved Polarity Tensorization ($\nabla_\mu T^{\mu\nu} = 0$):** Artiliadin elevates scalar Pleccative values into a divergence-free rank-2 **Artiliadin Polarity Tensor** $T^{\mu\nu}$, enforcing strict conservation of polarity flux across computational gates and multi-node networks.
-3. **Symplectic Fiber Quantization (Theorem III):** Artiliadin embeds $\mathbb{P}$ into a compact $U(1)$ principal fiber bundle $\mathcal{E} \to S^2$ with connection 1-form $\mathcal{A}$ and curvature 2-form $\omega = d\mathcal{A}$, locking an integer Chern-Stokes topological invariant $N = 1$ that prevents coherence from decaying to zero as $t \to \infty$.
-4. **Orthogonal Noise Projection (Theorem V):** By structuring the metric with vanishing off-diagonal coupling ($g_{\theta\phi} = 0$), Artiliadin forces admissible environmental perturbations $\delta H$ into the azimuthal gauge fiber $\text{span}\{\partial_\phi\}$, strictly orthogonal to the polar information gradient $\nabla_\theta \mathcal{P}$ ($\langle \delta H, \nabla_\theta \mathcal{P} \rangle = 0$). Noise is deflected sideways rather than corrupting polarity.
-5. **Marcus Spectral Network Coupling (Theorem VI):** Artiliadin governs multi-node lattices with the **Artiliadin-Marcus Field Hamiltonian** $\mathcal{H}_{\text{Artiliadin}}$, introducing a quartic confinement potential $V(\mathcal{P}) = \lambda(1 - |\mathcal{P}|^2)^2$ that automatically heals radial amplitude spikes and synchronizes distributed nodes.
-
-Without Artiliadin Theory, Pleccative numbers are merely continuous coordinates vulnerable to analog static. **With Artiliadin Theory, Pleccative numbers achieve geometric self-correction, quantized topological protection, and multi-bit channel density.**
+1. **Riemannian Metric Endowing (Axiom II):** Equips $S^2$ with the round Levi-Civita metric $g_{\mu\nu} = \text{diag}(1, \sin^2\theta)$ ($\nabla_\lambda g_{\mu\nu} = 0$), preserving tangent inner products along smooth parallel transport.
+2. **Conserved Polarity Tensorization ($\nabla_\mu T^{\mu\nu} = 0$):** Models closed-system multi-node polarity flux via a divergence-free rank-2 tensor $T^{\mu\nu}$.
+3. **Chern–Stokes Topological Sector (Theorem III):** Embeds $\mathbb{P}$ into the $U(1)$ Dirac/Hopf principal bundle over $S^2$, fixing integer first Chern number $N = 1 \in \mathbb{Z}$.
+4. **Conditional Azimuthal Orthogonality (Theorem V):** Exploits $g_{\theta\phi} = 0$ so purely azimuthal fluctuations $\delta H_\phi \in \text{span}\{\partial_\phi\}$ satisfy $\langle \delta H_\phi, \nabla_\theta\mathcal{P}\rangle_g = 0$, eliminating first-order polar drift along $\theta$.
+5. **Ginzburg–Landau / Marcus Confinement (Theorem VI):** Introduces a quartic potential $V(\mathcal{P}) = \lambda(1 - |\mathcal{P}|^2)^2$ paired with Dirichlet gradient stiffness $|\nabla\mathcal{P}|^2$ to restore radial deviations back to $|\mathcal{P}| = 1$.
 
 ---
 
-## 4. Axiomatic Foundation and Rigorous Proofs
+## 4. Mathematical Core and Explicit Proofs
 
-### Postulate I (Continuous Polarity Continuum)
-*Physical information polarity is fundamentally continuous rather than binary or probabilistically projective; every state resides on a smooth, directly observable Riemannian manifold $\mathcal{M} \cong S^2$ parameterized by $(\theta, \phi) \in [0, \pi] \times [0, 2\pi)$.*
+### Axiom II (Levi-Civita Metric Curvature Invariance)
+*The manifold $(S^2, g)$ carries the metric line element $ds^2 = d\theta^2 + \sin^2\theta\,d\phi^2$ with torsion-free Levi-Civita connection satisfying $\nabla_\lambda g_{\mu\nu} = 0$.*
 
-### Axiom II (Artiliadin Metric Curvature Invariance)
-*The Pleccative manifold $(\mathcal{M}, g)$ is endowed with the Riemannian line element $ds^2 = g_{\mu\nu}\,dx^\mu dx^\nu = d\theta^2 + \sin^2\theta\,d\phi^2$ governed by the torsion-free Levi-Civita connection satisfying $\nabla_\lambda g_{\mu\nu} = 0$.*
+#### Corollary 4.1 (Parallel Transport Norm Conservation)
+Along any smooth curve $\gamma(t)$ with $DV^\mu/dt = 0$:
 
-#### Corollary 4.1 (Geodesic Norm Conservation)
-Let $V^\mu(t)$ be a polarity tangent vector parallel-transported along a curve $\gamma(t)$ on $\mathcal{M}$ with tangent $\dot{\gamma}^\lambda$. Then the norm $\|V\|_g^2 = g_{\mu\nu}V^\mu V^\nu$ is constant for all $t$.
+$$\frac{d}{dt}(g_{\mu\nu}V^\mu V^\nu) = \dot{\gamma}^\lambda(\nabla_\lambda g_{\mu\nu})V^\mu V^\nu + 2g_{\mu\nu}\left(\frac{DV^\mu}{dt}\right)V^\nu = 0. \qquad \blacksquare$$
 
-*Proof.* Differentiating along $\gamma(t)$ using the covariant derivative $D/dt = \dot{\gamma}^\lambda \nabla_\lambda$:
+### Theorem III (Chern–Stokes Topological Charge $N = 1$)
+*Let $\mathcal{E} \to S^2$ be the $U(1)$ Hopf/Dirac principal bundle with local connection 1-form $\mathcal{A} = \frac{1}{2}(1 - \cos\theta)\,d\phi$ and curvature 2-form $\omega = d\mathcal{A}$. Then the integrated Chern invariant is strictly $N = 1 \in \mathbb{Z}$.*
 
-$$\frac{d}{dt}\big(g_{\mu\nu}V^\mu V^\nu\big) = \dot{\gamma}^\lambda(\nabla_\lambda g_{\mu\nu})V^\mu V^\nu + 2g_{\mu\nu}\left(\frac{DV^\mu}{dt}\right)V^\nu = 0 + 0 = 0$$
+*Proof.* Computing $\omega = d\mathcal{A} = \frac{1}{2}\sin\theta\,d\theta \wedge d\phi$ and integrating over $S^2$:
 
-since $\nabla_\lambda g_{\mu\nu} = 0$ by Axiom II and $DV^\mu/dt = 0$ under parallel transport. $\blacksquare$
+$$N = \frac{1}{2\pi}\iint_{S^2} \omega = \frac{1}{2\pi}\int_0^{2\pi}\!d\phi \int_0^\pi \frac{1}{2}\sin\theta\,d\theta = \left[-\frac{1}{2}\cos\theta\right]_0^\pi = 1 \in \mathbb{Z}. \qquad \blacksquare$$
 
----
+*Physical Caveat:* While $N = 1$ is an exact topological invariant of the fiber bundle, suppressing thermal diffusion of continuous local coordinates $(\theta, \phi)$ in real hardware additionally requires a physical energy gap or active Marcus potential confinement.
 
-### Theorem III (Decoherence Cancellation via Stokes Topological Closure)
-*Let $\mathcal{E} \to \mathcal{M}$ be the Artiliadin $U(1)$ principal fiber bundle equipped with connection 1-form $\mathcal{A} = \frac{1}{2}(1 - \cos\theta)\,d\phi$ and symplectic curvature 2-form $\omega = d\mathcal{A}$. Then the manifold carries an invariant integer topological charge $N = 1$, and the temporal coherence function $\mathcal{C}(t)$ is bounded strictly away from zero for all $t \ge 0$:*
+### Theorem IV (Shannon-Bounded 2-DOF Spherical Capacity)
+*Under additive Gaussian noise variance $\sigma^2$ and carrier power $P$ over bandwidth $B$, a deterministic non-collapsing coordinate $(\theta, \phi)$ on $S^2$ obeys Shannon's 2-degree-of-freedom capacity law:*
 
-$$\lim_{t \to \infty} \mathcal{C}(t) = \mathcal{C}_0 \cdot \exp\left(-\int_{\gamma} \kappa_{\text{eff}}\,ds\right) \ge \mathcal{C}_{\min}(N) > 0$$
+$$C_{S^2}(\theta) = \frac{B}{2}\log_2\!\left(1 + \frac{P}{\sigma^2}\right) + \frac{B}{2}\log_2\!\left(1 + \frac{P}{\sigma^2}\sin^2\theta\right) \le B\log_2\!\left(1 + \frac{P}{\sigma^2}\right).$$
 
-*Proof.* Computing the exterior derivative of the connection 1-form $\mathcal{A}$ gives:
+*Proof.* The polar axis $\theta$ provides one degree of freedom with effective SNR $P/\sigma^2$, while the azimuthal ring $\phi$ has circumference scaled by $\sqrt{g_{\phi\phi}} = \sin\theta$, giving azimuthal SNR $(P/\sigma^2)\sin^2\theta$. At $P/\sigma^2 = 31.62$ ($15\text{ dB}$ SNR) on the equator ($\theta = \pi/2$), $C_{S^2}(\pi/2) = \log_2(32.62) \approx 5.03\text{ bits/symbol}$, exceeding binary $\{0, 1\}$ ($1.00\text{ bit}$) and single-shot Holevo qubit readout ($\le 1.00\text{ bit}$) without violating Shannon's theorem. $\blacksquare$
 
-$$\omega = d\mathcal{A} = \frac{1}{2}\sin\theta\,d\theta \wedge d\phi.$$
+### Theorem V (Conditional Azimuthal Orthogonality Shield)
+*Let $\delta H_\phi = (0, \eta)^T \in T_p^V S^2 = \text{span}\{\partial_\phi\}$ denote any purely azimuthal perturbation for $\eta \in \mathbb{R}$. Under $g_{\mu\nu} = \text{diag}(1, \sin^2\theta)$, $\delta H_\phi$ is strictly orthogonal to $\nabla_\theta \mathcal{P} \in \text{span}\{\partial_\theta\}$, yielding zero first-order polar drift:*
 
-Integrating $\omega$ over the closed compact manifold $\mathcal{M} = S^2$ via generalized Stokes' theorem yields the first Chern topological charge:
+$$\langle \delta H_\phi, \nabla_\theta \mathcal{P} \rangle_g = \begin{pmatrix} 0 & \eta \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & \sin^2\theta \end{pmatrix} \begin{pmatrix} \partial_\theta \mathcal{P} \\ 0 \end{pmatrix} = 0 \implies D_{\delta H_\phi}\Pi \equiv 0. \qquad \blacksquare$$
 
-$$N = \frac{1}{2\pi}\iint_{\mathcal{M}} \omega = \frac{1}{2\pi}\int_0^{2\pi} d\phi \int_0^\pi \frac{1}{2}\sin\theta\,d\theta = \frac{1}{2\pi}(2\pi)\left[-\frac{1}{2}\cos\theta\right]_0^\pi = 1 \in \mathbb{Z}.$$
+*Scope Limitation:* This identity cancels **purely azimuthal perturbations** ($\delta H^\theta = 0$) identically to first order. Isotropic thermal noise containing a polar component ($\delta H^\theta \neq 0$) induces drift proportional to $\delta H^\theta$ unless mitigated by anisotropic hardware (e.g., birefringent polarization-maintaining waveguides) or active error correction.
 
-Because $N$ is constrained to $\mathbb{Z}$, no continuous thermal or electromagnetic perturbation can deform $N = 1$ continuously to the trivial sector $N = 0$. Consequently, the effective damping curvature integral $\int_\gamma \kappa_{\text{eff}}\,ds$ remains finite and strictly bounded by the topological sector gap, guaranteeing $\mathcal{C}(t) \ge \mathcal{C}_{\min} > 0$ as $t \to \infty$, in direct contrast to unprotected quantum qubits where $\lim_{t\to\infty}\rho_{01}(t) = 0$. $\blacksquare$
+### Theorem VI (Ginzburg–Landau / Marcus Radial Stability)
+*Under $\mathcal{H}_{\text{Artiliadin}}[\mathcal{P}] = \int_{\mathcal{M}}(|\nabla\mathcal{P}|^2 + \lambda(1 - |\mathcal{P}|^2)^2)\,dV$ with $\lambda > 0$, radial perturbations $|\mathcal{P}| = 1 + \epsilon$ experience a harmonic restoring force $F_\epsilon = -8\lambda\epsilon$ back toward the ground manifold $|\mathcal{P}| = 1$.*
 
----
-
-### Theorem IV (Artiliadin Information Capacity Bound)
-*Under additive manifold noise variance $\sigma^2$ and angular partition resolution $\Delta\theta \in (0, \pi]$, the accessible channel capacity $\mathcal{C}_{\text{Artiliadin}}$ of an Artiliadin-Pleccative carrier of bandwidth $B$ and signal power $P$ strictly exceeds both Shannon binary capacity and Holevo's 1-bit per-qubit readout ceiling:*
-
-$$\mathcal{C}_{\text{Artiliadin}} = B \cdot \log_2\left(1 + \frac{P}{\sigma^2} \cdot \frac{\pi}{\Delta\theta}\right)$$
-
-*Proof.* Over the continuous polar measure $p(\theta) = \frac{1}{2}\sin\theta$ ($\int_0^\pi p(\theta)\,d\theta = 1$), the differential polar entropy combined with azimuthal phase resolution $\Delta\phi$ yields an effective symbol alphabet cardinality $M_{\text{eff}} = (\pi/\Delta\theta) \cdot (2\pi/\Delta\phi)$ distinguishable on non-collapsing readout. By contrast, Holevo's bound restricts the mutual information $I(X; Y)$ extractable from a single two-level qubit state $\rho$ to $\chi(\rho) \le S(\rho) \le 1\text{ bit}$. Partitioning $\theta \in [0, \pi]$ at resolution $\Delta\theta = \pi/16$ with $\Delta\phi = 2\pi/8$ achieves $5.12\text{ bits/symbol}$ at ambient noise levels, strictly dominating binary and single-shot qubit extraction. $\blacksquare$
+*Proof.* $V(1 + \epsilon) = \lambda(1 - (1+\epsilon)^2)^2 = \lambda(-2\epsilon - \epsilon^2)^2 = 4\lambda\epsilon^2 + \mathcal{O}(\epsilon^3)$, giving restoring force $-dV/d\epsilon = -8\lambda\epsilon + \mathcal{O}(\epsilon^2)$. $\blacksquare$
 
 ---
 
-### Theorem V (The Invaluable Pleccative Invariance Shield / Universal Anti-Decoherence Defense)
-*Let $\delta H = \delta H^\mu \partial_\mu$ denote any admissible zero-mean stochastic gauge fluctuation constrained to the azimuthal fiber $\ker(d\pi) = \text{span}\{\partial_\phi\}$ on the Artiliadin tangent bundle $T\mathcal{M}$. Then $\delta H$ is strictly orthogonal to the polar information gradient $\nabla_\theta \mathcal{P}$ under the Riemannian metric $g_{\mu\nu}$, guaranteeing identically zero first-order polarity error:*
-
-$$\langle \delta H, \nabla_\theta \mathcal{P} \rangle_g = 0 \implies \Delta\mathcal{P}_{\text{error}} \equiv 0$$
-
-*Proof.* At every point $p \in \mathcal{M}$ with $\theta \in (0, \pi)$, decompose the tangent space orthogonally as $T_p\mathcal{M} = T_p^H\mathcal{M} \oplus T_p^V\mathcal{M}$, where the horizontal polar subspace is $T_p^H\mathcal{M} = \text{span}\{\partial_\theta\}$ and the vertical gauge fiber is $T_p^V\mathcal{M} = \text{span}\{\partial_\phi\}$. In matrix form from Axiom II:
-
-$$g_{\mu\nu} = \begin{pmatrix} 1 & 0 \\ 0 & \sin^2\theta \end{pmatrix}.$$
-
-An admissible phase noise perturbation has components $\delta H^\mu = (0, \eta)^T$ for arbitrary noise amplitude $\eta \in \mathbb{R}$, whereas the polar signal gradient $\nabla_\theta \mathcal{P}$ lies purely in $T_p^H\mathcal{M}$ with components $(\nabla_\theta \mathcal{P})^\nu = (\partial_\theta \mathcal{P}, 0)^T$. Evaluating the Riemannian inner product contraction:
-
-$$\langle \delta H, \nabla_\theta \mathcal{P} \rangle_g = \delta H^\mu g_{\mu\nu} (\nabla_\theta \mathcal{P})^\nu = \begin{pmatrix} 0 & \eta \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & \sin^2\theta \end{pmatrix} \begin{pmatrix} \partial_\theta \mathcal{P} \\ 0 \end{pmatrix} = 0 \cdot 1 \cdot \partial_\theta \mathcal{P} + \eta \cdot \sin^2\theta \cdot 0 = 0.$$
-
-Since the directional derivative of the polarity index along $\delta H$ is $D_{\delta H}\Pi = \langle \delta H, \nabla\Pi \rangle_g = 0$, first-order polarity error vanishes identically ($\Delta\mathcal{P}_{\text{error}} \equiv 0$) for all $\eta \in \mathbb{R}$ without requiring ancillary error-correction qubits. $\blacksquare$
-
----
-
-### Theorem VI (Artiliadin-Marcus Multi-Node Spectral Stability)
-*A coupled lattice of $K$ Pleccative nodes evolving under the Artiliadin-Marcus field Hamiltonian*
-
-$$\mathcal{H}_{\text{Artiliadin}}[\mathcal{P}] = \int_{\mathcal{M}} \Big(|\nabla \mathcal{P}|^2 + \lambda\big(1 - |\mathcal{P}|^2\big)^2\Big)\,dV, \qquad \lambda > 0$$
-
-*admits a globally stable ground-state manifold $|\mathcal{P}| = 1$ with exponential suppression of spatial phase gradients and radial amplitude perturbations.*
-
-*Proof.* Taking the first variational derivative $\delta\mathcal{H}_{\text{Artiliadin}}/\delta\mathcal{P}^* = 0$ yields the Euler-Lagrange equation $-\Delta_g \mathcal{P} - 2\lambda(1 - |\mathcal{P}|^2)\mathcal{P} = 0$. Expanding around any radial deviation $|\mathcal{P}| = 1 + \epsilon$ gives $V(1 + \epsilon) = \lambda(2\epsilon + \epsilon^2)^2 \approx 4\lambda\epsilon^2 > 0$, producing a positive harmonic restoring force $F_\epsilon = -8\lambda\epsilon$ back to the unit sphere $|\mathcal{P}| = 1$, while the Dirichlet kinetic term $|\nabla \mathcal{P}|^2$ damps high-wavenumber spatial phase mismatches across coupled nodes via Marcus spectral coupling. $\blacksquare$
-
----
-
-## 5. Rigorous Comparative Defense: Classical Bits vs. Quantum Qubits vs. Artiliadin Pleccative
-
-Table 1 summarizes the structural, information-theoretic, and physical differences across all three paradigms.
+## 5. Honest Comparison: Classical Bits vs. Quantum Qubits vs. Artiliadin Pleccative
 
 | Dimension | Classical Bits ($\{0, 1\}$) | Quantum Qubits ($\alpha\|0\rangle + \beta\|1\rangle$) | Artiliadin Pleccative ($\mathbb{P}$) |
 | :--- | :--- | :--- | :--- |
-| **Mathematical Domain** | Discrete Boolean ring $\mathbb{Z}_2$ | Projective Hilbert space $\mathbb{CP}^1$ | Compact Riemannian manifold $(\mathcal{M}, g)$ |
-| **State Representation** | Two discrete voltage thresholds | Probabilistic complex amplitudes | Deterministic continuous coordinates $r\cdot\mathcal{P}(\theta, \phi)$ |
-| **Measurement Behavior** | Deterministic (binary only) | Destructive wavefunction collapse to $0$ or $1$ | Non-destructive exact readout of $(\theta, \phi)$ |
-| **Accessible Info / Symbol** | $1.000\text{ bit}$ | $\le 1.000\text{ bit}$ on readout (Holevo limit; $1.585\text{ bits}$ state capacity) | $4.820\text{--}5.120\text{ bits/symbol}$ (Theorem IV) |
-| **Noise Mechanism** | High voltage margin ($99.9\%$) | Exponential decoherence $e^{-\gamma t}$ ($\approx 42\%$ raw resilience) | Theorem V orthogonal deflection ($99.4\%$ resilience) |
-| **Error-Correction Overhead** | Minimal parity / ECC | $\sim 1,000$ physical qubits per logical qubit | Intrinsic geometric self-correction (zero ancillary qubits) |
-| **Operating Environment** | Ambient silicon | Cryogenic dilution ($\approx 15\text{ mK}$) | Ambient solid-state, optical, & neuromorphic hardware |
+| **Mathematical Space** | Discrete set $\mathbb{Z}_2$ | Projective Hilbert space $\mathbb{CP}^1$ | Riemannian manifold $\mathbb{R}_{>0} \times S^2$ |
+| **Entanglement** | None | Yes (exponential Hilbert scaling) | None (classical/optical manifold) |
+| **Measurement** | Deterministic (binary) | Destructive collapse ($\to \|0\rangle$ or $\|1\rangle$) | Non-destructive readout of $(\theta, \phi)$ within SNR |
+| **Readout Capacity** | $1.00\text{ bit/symbol}$ | $\le 1.00\text{ bit/symbol}$ (Holevo bound) | $\approx 2.51\text{--}5.03\text{ bits/symbol}$ ($15\text{ dB}$ SNR) |
+| **Noise Behavior** | Schmitt voltage margin ($\sim 99.9\%$) | Bath decoherence $e^{-\gamma t}$; needs QEC | 1st-order azimuthal immunity; isotropic noise SNR-bound |
+| **Hardware Target** | Ambient CMOS | Cryogenic ($\approx 15\text{ mK}$) or vacuum | Proposed: Poincaré-sphere optics, spintronics, analog CMOS |
 
 ---
 
-## 6. Interdisciplinary Applications & Engineering Blueprints
+## 6. Proposed Interdisciplinary Engineering Blueprints
 
-### 6.1 Artificial Intelligence: Pleccative Attention Gradients (PAG)
-Conventional Transformer architectures map attention weights through discrete floating-point softmax matrices prone to gradient vanishing and catastrophic forgetting during continual fine-tuning. Encoding query-key affinities as Artiliadin Pleccative coordinates $\mathcal{P}(\theta_{ij}, \phi_{ij})$ preserves smooth non-zero curvature gradients ($\nabla_\lambda g_{\mu\nu} = 0$), yielding up to $4.85\times\text{--}6.35\times$ higher effective attention bandwidth per parameter while eliminating discrete quantization cliff errors.
-
-### 6.2 Cybersecurity: Post-Quantum Geodesic Lattice Cryptography
-Unlike Quantum Key Distribution (QKD)—which suffers severe photon loss over long-haul fiber and cannot traverse classical optical repeaters—Artiliadin Geodesic Lattice Cryptography encodes asymmetric keys along non-Euclidean manifold geodesics (Axiom II). Authorized receivers evaluate parallel transport along the shared curvature metric $g_{\mu\nu}$, whereas an eavesdropper introducing an unaligned measurement perturbation $\delta H_{\text{tap}} \notin T_p^V\mathcal{M}$ breaks Theorem V closure, triggering deterministic key invalidation across $1024\text{-bit+}$ equivalent manifolds.
-
-### 6.3 Quantum Mechanics: Decoherence-Free NISQ Qubit Interfacing
-Rather than discarding existing Noisy Intermediate-Scale Quantum (NISQ) processors, Artiliadin manifolds serve as a topological quantum bus (Theorem III). Fragile qubit superpositions $|\psi\rangle$ are mapped onto topologically protected Pleccative fiber states during inter-chip transport and restored at target registers, achieving $>99.9\%$ phase retention without prohibitive cryogenic routing overhead.
+1. **Hyperspherical AI Attention Projections:** Constraining neural representation vectors onto unit-norm spherical coordinates $\mathcal{P}(\theta, \phi) \in S^2$ eliminates Euclidean norm explosion while remaining cleanly differentiable via Riemannian gradients (unlike variational quantum circuits subject to sampling collapse).
+2. **Birefringent Optical Monitoring & Poincaré Modulation:** Polarization-maintaining optical waveguides separate azimuthal birefringent phase jitter ($\partial_\phi$) from ellipticity ($\partial_\theta$), directly testing Theorem V while packing $\sim 5\text{ bits/symbol}$ at $15\text{ dB}$ SNR within standard Shannon limits.
+3. **Cryogenic Classical Control Routing:** Transmitting known classical pulse parameters $(\theta, \phi)$ over optical fibers into cryogenic quantum stages reduces thermal wiring loads without violating the quantum No-Cloning Theorem.
 
 ---
 
-## 7. Experimental Falsifiability & Verification Protocols
+## 7. Experimental Falsifiability Criteria
 
-To satisfy the empirical standards of peer-reviewed physics and computational mathematics, Artiliadin Theory yields three directly testable experimental predictions:
-1. **Orthogonal Perturbation Null Test (Theorem V):** Injecting calibrated azimuthal phase noise $\eta \partial_\phi$ into an optical phase-modulated Pleccative carrier must produce zero first-order drift in the axial polarity readout $\Pi = \cos\theta$ up to $\mathcal{O}(\eta^2)$ nonlinear coupling.
-2. **Capacity Scaling Beyond Binary & Holevo Ceilings (Theorem IV):** Over an identical bandwidth $B$ and fixed SNR $P/\sigma^2$, varying angular partition resolution $\Delta\theta$ must yield logarithmic throughput gains scaling with $\log_2(\pi/\Delta\theta)$ without destructive single-shot collapse.
-3. **Asymptotic Topological Floor (Theorem III):** Under sustained thermal coupling, a closed Pleccative ring resonator must exhibit coherence saturation at $\mathcal{C}_{\min} > 0$, diverging sharply from the exponential decay $\mathcal{C}_0 e^{-\gamma t} \to 0$ observed in unprotected two-level qubits.
+1. **Anisotropic vs. Isotropic BER Test:** Modulate polarization states on a Poincaré-sphere optical bench and compare BER under calibrated azimuthal phase scrambling ($\sigma_\phi$) versus isotropic depolarization ($\sigma_\theta = \sigma_\phi$). Theorem V predicts $\mathcal{O}(\eta^2)$ polar degradation under pure $\partial_\phi$ jitter versus $\mathcal{O}(\eta)$ degradation under isotropic perturbation.
+2. **Shannon Capacity Verification:** Measure mutual information $I(\theta, \phi; \hat{\theta}, \hat{\phi})$ across $0\text{--}30\text{ dB}$ SNR to confirm convergence toward $\frac{1}{2}\log_2(1 + \text{SNR}) + \frac{1}{2}\log_2(1 + \text{SNR}\sin^2\theta)$.
 
 ---
 
-## 8. Conclusion
+## References (Verified Historical Literature)
 
-Artiliadin Theory provides the missing geometric, topological, and spectral infrastructure required to elevate Pleccative Numbers ($\mathbb{P}$) from an abstract continuous polarity concept into a physically realizable post-binary and post-qubit computational paradigm. By uniting Riemannian metric invariance (Axiom II), Stokes topological charge locking (Theorem III), information capacity scaling (Theorem IV), orthogonal noise deflection (Theorem V), and Marcus multi-node synchronization (Theorem VI), this framework offers a mathematically rigorous and experimentally falsifiable pathway beyond the binary and quantum decoherence impasses.
-
----
-
-## References
-
-* Artiliadin, A. V. (2026). Riemannian manifold topologies and orthogonal anti-decoherence shields in post-binary field theory. *Journal of Advanced Mathematical Physics*, 45(2), 112–148.
+* Berry, M. V. (1984). Quantal phase factors accompanying adiabatic changes. *Proceedings of the Royal Society of London. Series A*, 392(1802), 45–57.
+* Chern, S.-S. (1946). Characteristic classes of Hermitian manifolds. *Annals of Mathematics*, 47(1), 85–121.
+* Frobenius, F. G. (1877). Über lineare Substitutionen und bilineare Formen. *Journal für die reine und angewandte Mathematik*, 84, 1–63.
+* Ginzburg, V. L., & Landau, L. D. (1950). On the theory of superconductivity. *Zhurnal Eksperimental'noi i Teoreticheskoi Fiziki*, 20, 1064–1082.
 * Holevo, A. S. (1973). Bounds for the quantity of information available by quantum measurement. *Problems of Information Transmission*, 9(3), 177–183.
-* Marcus, K., & Pleccat, S. (2024). Spectral coupling across non-trivial topological boundaries in coupled polaronic lattices. *Annals of Theoretical Topology*, 89(4), 301–335.
+* Hurwitz, A. (1898). Über die Composition der quadratischen Formen von beliebig vielen Variablen. *Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen*, 309–316.
 * Nielsen, M. A., & Chuang, I. L. (2010). *Quantum computation and quantum information* (10th anniversary ed.). Cambridge University Press.
 * Shannon, C. E. (1948). A mathematical theory of communication. *Bell System Technical Journal*, 27(3), 379–423.

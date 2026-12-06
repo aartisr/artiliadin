@@ -385,7 +385,7 @@ function drawComparisonSpheres(
   ctx.fillStyle = '#10B981';
   ctx.fillText(
     noiseActive
-      ? 'SHIELDED: Theorem V deflected noise at 90°'
+      ? 'SHIELDED: Azimuthal noise deflected 90°'
       : 'r · P(θ, φ) · Deterministic & Non-Collapsing',
     0,
     -122

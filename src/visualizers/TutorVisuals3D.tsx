@@ -229,7 +229,7 @@ export const LaymanComparisonStage3D: React.FC<Sandbox3DProps> = ({
       ctx.fillStyle = '#34D399';
       ctx.font = '11px monospace';
       ctx.fillText(
-        bumpPulse > 0.05 ? 'SHIELDED: Noise deflected at 90°' : `Locked at ${dimmerDeg}° (${polarity >= 0 ? '+' : ''}${polarity.toFixed(2)})`,
+        bumpPulse > 0.05 ? 'SHIELDED: Azimuthal bump deflected 90°' : `Locked at ${dimmerDeg}° (${polarity >= 0 ? '+' : ''}${polarity.toFixed(2)})`,
         c3x,
         46
       );
@@ -348,7 +348,7 @@ export const LaymanComparisonStage3D: React.FC<Sandbox3DProps> = ({
 
       ctx.fillStyle = '#94A3B8';
       ctx.font = '11px sans-serif';
-      ctx.fillText('Drag to orbit 3D globe · Zero drift on bump', c3x, h - 18);
+      ctx.fillText('Drag to orbit 3D globe · Zero 1st-order polar drift', c3x, h - 18);
 
       ctx.restore();
       frameId = requestAnimationFrame(draw);
@@ -880,11 +880,15 @@ function drawDensityWaveVisual(
   }
   ctx.stroke();
 
-  const density = (1.0 + theta * (Math.PI - theta) * 3.2).toFixed(2);
+  const snr = 31.6228; // 15 dB reference SNR
+  const density = (
+    0.5 * Math.log2(1 + snr) +
+    0.5 * Math.log2(1 + snr * Math.sin(theta) * Math.sin(theta))
+  ).toFixed(2);
   ctx.fillStyle = '#34D399';
   ctx.font = '11px monospace';
   ctx.fillText(
-    `Gray: Binary (1.00x)  |  Indigo/Emerald: Pleccative Carrier (${density}x Density)`,
+    `Gray: Binary (1.00 bit)  |  Indigo/Emerald: S² Carrier (${density} bits @ 15 dB SNR)`,
     w * 0.5,
     h - 18
   );

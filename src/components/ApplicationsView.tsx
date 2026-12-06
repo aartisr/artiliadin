@@ -30,15 +30,15 @@ export const ApplicationsView: React.FC = () => {
       {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <div className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-2">
-          <span>Practical Demonstrations</span>
+          <span>Proposed Engineering Architectures</span>
           <span>·</span>
-          <span>Engineering Implementations</span>
+          <span>Research & Simulation Blueprints</span>
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Real-World Pleccative Applications
+          Proposed Pleccative Applications
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
-          Experience how Artiliadin Theory solves bottlenecks in signal transmission, neuromorphic computing, and Riemannian cryptography.
+          Explore theoretically grounded architectures across Poincaré-sphere photonics, spherical AI projections, and cryogenic control buses—all constrained by physical SNR and thermodynamic bounds.
         </p>
       </div>
 
@@ -122,20 +122,20 @@ export const ApplicationsView: React.FC = () => {
 
           <div className="bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              Real-Time Telemetry & Output
+              Computed Manifold Geometry (at θ)
             </div>
             <div className="space-y-3 font-mono text-xs">
               <div className="flex justify-between p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-                <span className="text-slate-500">Polarity State P(θ):</span>
+                <span className="text-slate-500">Polarity Index cos(θ):</span>
                 <span className="text-emerald-600 font-bold">{Math.cos(sliderVal).toFixed(4)}</span>
               </div>
               <div className="flex justify-between p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
-                <span className="text-slate-500">Tensor Divergence:</span>
-                <span className="text-indigo-600 font-bold">0.0000 (Exact Closure)</span>
+                <span className="text-slate-500">Metric Element g_φφ = sin²(θ):</span>
+                <span className="text-indigo-600 font-bold">{(Math.sin(sliderVal) ** 2).toFixed(4)}</span>
               </div>
               <div className="flex justify-between p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
                 <span className="text-slate-500">Status:</span>
-                <span className="text-indigo-500 font-bold">STABLE MANIFOLD</span>
+                <span className="text-indigo-500 font-bold">UNIT SPHERE (|P| = 1.000)</span>
               </div>
             </div>
           </div>

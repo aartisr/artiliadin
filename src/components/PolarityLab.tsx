@@ -176,8 +176,8 @@ export const PolarityLab: React.FC = () => {
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 {noiseActive
-                  ? 'Theorem V deflected incoming noise δH orthogonally—angle θ and phase φ stay locked at 99.4% resilience.'
-                  : 'Non-destructive readout preserves exact θ and φ across repeated observations.'}
+                  ? 'Theorem V deflected incoming azimuthal noise δH_φ orthogonally—polar angle θ stays exact to 1st order (isotropic noise remains SNR-bounded).'
+                  : 'Deterministic readout observes exact θ and φ continuously without projective collapse.'}
               </p>
             </div>
           </div>
@@ -198,34 +198,34 @@ export const PolarityLab: React.FC = () => {
             <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
                 <Cpu className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Information Entropy</span>
+                <span>Shannon 2-DOF Rate</span>
               </div>
               <div className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
                 {state.entropy} bits
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">vs 1.0 bit Qubit readout</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">15 dB SNR vs 1.0 bit Qubit</div>
             </div>
 
             <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
                 <Sliders className="w-3.5 h-3.5 text-amber-500" />
-                <span>Tensor Density</span>
+                <span>Capacity Ratio</span>
               </div>
               <div className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
                 {state.tensorDensity}x
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">vs. Classical Bit</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">vs. 1-bit Binary Switch</div>
             </div>
 
             <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Coherence Score</span>
+                <span>Polar Fidelity</span>
               </div>
               <div className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white">
                 {state.coherenceScore}%
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">Theorem V Shielded</div>
+              <div className="text-[11px] text-slate-500 mt-0.5">Azimuthal 100% (1st-order)</div>
             </div>
           </div>
         </div>
