@@ -1,0 +1,6 @@
+{
+  "name": "Artiliadin & Pleccative Polarity Studio",
+  "description": "Nobel-caliber mathematical research studio and visual tutoring workbench exploring Pleccative numbers, Artiliadin polarity tensors, and Riemannian manifolds beyond binary and qubits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
