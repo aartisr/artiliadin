@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { APPLICATION_DEMOS } from '../domain/mathEngine';
-import { Radio, Cpu, Key, ArrowRight } from 'lucide-react';
+import { Radio, Cpu, Key, ArrowRight, Brain, Atom, Database } from 'lucide-react';
 
 export const ApplicationsView: React.FC = () => {
   const [selectedDemoId, setSelectedDemoId] = useState<string>(APPLICATION_DEMOS[0].id);
@@ -15,9 +15,12 @@ export const ApplicationsView: React.FC = () => {
 
   const getIcon = (id: string) => {
     switch (id) {
+      case 'ai-attention': return <Brain className="w-5 h-5 text-indigo-500" />;
+      case 'cyber-crypto': return <Key className="w-5 h-5 text-amber-500" />;
+      case 'quantum-bus': return <Atom className="w-5 h-5 text-sky-500" />;
       case 'error-correction': return <Radio className="w-5 h-5 text-indigo-500" />;
       case 'neuromorphic': return <Cpu className="w-5 h-5 text-emerald-500" />;
-      case 'cryptography': return <Key className="w-5 h-5 text-amber-500" />;
+      case 'holographic-memory': return <Database className="w-5 h-5 text-indigo-500" />;
       default: return <Radio className="w-5 h-5 text-indigo-500" />;
     }
   };
@@ -135,6 +138,26 @@ export const ApplicationsView: React.FC = () => {
                 <span className="text-indigo-500 font-bold">STABLE MANIFOLD</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Why Qubits Struggle vs How Pleccative Solves It */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div className="text-xs font-mono font-semibold text-amber-700 dark:text-amber-400 uppercase">
+              Why Raw Quantum Qubits Struggle Here
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              {currentDemo.qubitLimitation}
+            </p>
+          </div>
+          <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900 space-y-1.5">
+            <div className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 uppercase">
+              How Artiliadin Pleccative Solves It
+            </div>
+            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              {currentDemo.pleccativeAdvantage}
+            </p>
           </div>
         </div>
       </div>

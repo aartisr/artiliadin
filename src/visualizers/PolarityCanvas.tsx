@@ -9,9 +9,16 @@ import { PleccativeState } from '../domain/mathEngine';
 interface PolarityCanvasProps {
   state: PleccativeState;
   mode: 'manifold' | 'comparison' | 'interference';
+  noiseActive?: boolean;
+  collapsedQubitPole?: '0' | '1' | null;
 }
 
-export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({ state, mode }) => {
+export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({
+  state,
+  mode,
+  noiseActive = false,
+  collapsedQubitPole = null,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [rotation, setRotation] = useState({ x: 0.3, y: 0.5 });
   const [isDragging, setIsDragging] = useState(false);
@@ -40,7 +47,7 @@ export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({ state, mode }) =
         drawPleccativeManifold(ctx, cx, cy, state, rotation, time);
       } else if (mode === 'comparison') {
         // Draw Side-by-Side: Quantum Bloch Sphere vs Artiliadin Polarity Sphere
-        drawComparisonSpheres(ctx, width, height, state, rotation, time);
+        drawComparisonSpheres(ctx, width, height, state, rotation, time, noiseActive, collapsedQubitPole);
       } else {
         // Draw Signal Interference Waveforms
         drawInterferenceWaveform(ctx, width, height, state, time);
@@ -54,7 +61,7 @@ export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({ state, mode }) =
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [state, mode, rotation]);
+  }, [state, mode, rotation, noiseActive, collapsedQubitPole]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     setIsDragging(true);
@@ -78,8 +85,7 @@ export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({ state, mode }) =
 
   return (
     <div className="relative w-full bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-xl flex flex-col items-center">
-      <div className="absolute top-3 left-4 z-10 flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-950/80 px-3 py-1.5 rounded-md border border-slate-800 backdrop-blur">
-        <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+      <div className="absolute top-3 left-4 z-10 flex items-center gap-2 text-xs font-mono text-slate-300 bg-slate-950/85 px-3 py-1.5 rounded-md border border-slate-800 backdrop-blur">
         <span>θ: {(state.theta * (180 / Math.PI)).toFixed(1)}°</span>
         <span>·</span>
         <span>φ: {(state.phi * (180 / Math.PI)).toFixed(1)}°</span>
@@ -261,15 +267,25 @@ function drawComparisonSpheres(
   height: number,
   state: PleccativeState,
   rotation: { x: number; y: number },
-  time: number
+  time: number,
+  noiseActive: boolean,
+  collapsedQubitPole: '0' | '1' | null
 ) {
   ctx.fillStyle = '#090d16';
   ctx.fillRect(0, 0, width, height);
 
-  const leftCx = width * 0.28;
-  const rightCx = width * 0.72;
+  // Center Divider
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(width * 0.5, 24);
+  ctx.lineTo(width * 0.5, height - 24);
+  ctx.stroke();
+
+  const leftCx = width * 0.26;
+  const rightCx = width * 0.74;
   const cy = height / 2;
-  const radius = 95;
+  const radius = 92;
 
   const cosY = Math.cos(rotation.y);
   const sinY = Math.sin(rotation.y);
@@ -286,16 +302,25 @@ function drawComparisonSpheres(
   // --- LEFT: Quantum Bloch Sphere ---
   ctx.save();
   ctx.translate(leftCx, cy);
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '13px sans-serif';
-  ctx.fillText('Quantum Bloch Sphere (Qubit)', -90, -135);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = '600 13px sans-serif';
+  ctx.fillText('Quantum Bloch Sphere (Qubit)', 0, -142);
   ctx.font = '11px monospace';
-  ctx.fillStyle = '#64748b';
-  ctx.fillText('α|0⟩ + β|1⟩ (Superposition)', -85, -118);
+  ctx.fillStyle = collapsedQubitPole || noiseActive ? '#FBBF24' : '#38BDF8';
+  ctx.fillText(
+    collapsedQubitPole
+      ? `COLLAPSED to |${collapsedQubitPole}⟩ (θ,φ lost!)`
+      : noiseActive
+      ? 'DECOHERING: Phase drifting under noise'
+      : 'α|0⟩ + β|1⟩ · Probabilistic Superposition',
+    0,
+    -122
+  );
 
   // Wireframe circle
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = noiseActive ? 'rgba(245, 158, 11, 0.4)' : 'rgba(148, 163, 184, 0.25)';
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, Math.PI * 2);
   ctx.stroke();
@@ -306,43 +331,69 @@ function drawComparisonSpheres(
   ctx.stroke();
 
   // Poles
-  ctx.fillStyle = '#38bdf8';
-  ctx.fillText('|0⟩ (+z)', -15, -radius - 8);
-  ctx.fillText('|1⟩ (-z)', -15, radius + 18);
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = '11px monospace';
+  ctx.fillText('|0⟩ (+z)', 0, -radius - 10);
+  ctx.fillText('|1⟩ (-z)', 0, radius + 18);
 
-  // Bloch vector oscillating due to decoherence
-  const bTheta = state.theta * 0.8 + Math.sin(time) * 0.15;
-  const bx = radius * Math.sin(bTheta) * Math.cos(state.phi);
-  const bz = radius * Math.sin(bTheta) * Math.sin(state.phi);
+  // Bloch vector: collapses straight to pole if measured, or jitters under noise
+  const pZero = Math.pow(Math.cos(state.theta / 2), 2) * 100;
+  const pOne = Math.pow(Math.sin(state.theta / 2), 2) * 100;
+
+  let bTheta = state.theta + Math.sin(time * 2.2) * (noiseActive ? 0.55 : 0.14);
+  let bPhi = state.phi + (noiseActive ? Math.cos(time * 4.5) * 0.85 : Math.sin(time) * 0.1);
+  if (collapsedQubitPole === '0') {
+    bTheta = 0;
+  } else if (collapsedQubitPole === '1') {
+    bTheta = Math.PI;
+  }
+
+  const bx = radius * Math.sin(bTheta) * Math.cos(bPhi);
+  const bz = radius * Math.sin(bTheta) * Math.sin(bPhi);
   const by = -radius * Math.cos(bTheta);
   const bp = project(bx, by, bz);
 
-  ctx.strokeStyle = '#38bdf8';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = collapsedQubitPole || noiseActive ? '#F59E0B' : '#38BDF8';
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.lineTo(bp.px, bp.py);
   ctx.stroke();
 
-  ctx.fillStyle = '#38bdf8';
+  ctx.fillStyle = collapsedQubitPole || noiseActive ? '#F59E0B' : '#38BDF8';
   ctx.beginPath();
-  ctx.arc(bp.px, bp.py, 5, 0, Math.PI * 2);
+  ctx.arc(bp.px, bp.py, 5.5, 0, Math.PI * 2);
   ctx.fill();
+
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '11px monospace';
+  ctx.fillText(
+    `Readout: P(|0⟩)=${pZero.toFixed(0)}% · P(|1⟩)=${pOne.toFixed(0)}% (1 bit max)`,
+    0,
+    radius + 46
+  );
   ctx.restore();
 
   // --- RIGHT: Artiliadin Pleccative Polarity Manifold ---
   ctx.save();
   ctx.translate(rightCx, cy);
-  ctx.fillStyle = '#e2e8f0';
-  ctx.font = '13px sans-serif';
-  ctx.fillText('Artiliadin Pleccative Manifold (mathbb{P})', -105, -135);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = '600 13px sans-serif';
+  ctx.fillText('Artiliadin Pleccative Manifold (ℙ)', 0, -142);
   ctx.font = '11px monospace';
-  ctx.fillStyle = '#10b981';
-  ctx.fillText('Continuous Polarity Continuum P(θ,φ)', -100, -118);
+  ctx.fillStyle = '#10B981';
+  ctx.fillText(
+    noiseActive
+      ? 'SHIELDED: Theorem V deflected noise at 90°'
+      : 'r · P(θ, φ) · Deterministic & Non-Collapsing',
+    0,
+    -122
+  );
 
   // Wireframe sphere
-  ctx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(16, 185, 129, 0.28)';
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.arc(0, 0, radius, 0, Math.PI * 2);
   ctx.stroke();
@@ -351,33 +402,71 @@ function drawComparisonSpheres(
   ctx.ellipse(0, 0, radius, radius * 0.35, 0, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.fillStyle = '#10b981';
-  ctx.fillText('+1 (Positive Pole)', -45, -radius - 8);
-  ctx.fillStyle = '#ef4444';
-  ctx.fillText('-1 (Negative Pole)', -45, radius + 18);
+  // Active θ latitude fiber ring
+  const latR = radius * Math.sin(state.theta);
+  const latY = -radius * Math.cos(state.theta);
+  ctx.strokeStyle = noiseActive ? '#34D399' : 'rgba(99, 102, 241, 0.6)';
+  ctx.lineWidth = noiseActive ? 2.2 : 1.5;
+  ctx.beginPath();
+  for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.12) {
+    const ringPt = project(latR * Math.cos(a), latY, latR * Math.sin(a));
+    if (a === 0) ctx.moveTo(ringPt.px, ringPt.py);
+    else ctx.lineTo(ringPt.px, ringPt.py);
+  }
+  ctx.stroke();
 
-  // Pleccative active point
-  const pxVal = radius * Math.sin(state.theta) * Math.cos(state.phi);
-  const pzVal = radius * Math.sin(state.theta) * Math.sin(state.phi);
-  const pyVal = -radius * Math.cos(state.theta);
+  ctx.fillStyle = '#10B981';
+  ctx.font = '11px monospace';
+  ctx.fillText('+1 (Positive Pole)', 0, -radius - 10);
+  ctx.fillStyle = '#EF4444';
+  ctx.fillText('-1 (Negative Pole)', 0, radius + 18);
+
+  // Pleccative active point (remains exact regardless of measurement or noise!)
+  const pxVal = latR * Math.cos(state.phi);
+  const pzVal = latR * Math.sin(state.phi);
+  const pyVal = latY;
   const pp = project(pxVal, pyVal, pzVal);
 
-  ctx.strokeStyle = '#10b981';
-  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#10B981';
+  ctx.lineWidth = 2.8;
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.lineTo(pp.px, pp.py);
   ctx.stroke();
 
-  ctx.fillStyle = '#10b981';
+  if (noiseActive) {
+    const deflect = project(
+      latR * Math.cos(state.phi + Math.sin(time * 6) * 0.6),
+      latY,
+      latR * Math.sin(state.phi + Math.sin(time * 6) * 0.6)
+    );
+    ctx.strokeStyle = '#FBBF24';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(pp.px, pp.py);
+    ctx.lineTo(deflect.px, deflect.py);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.fillStyle = '#10B981';
   ctx.beginPath();
-  ctx.arc(pp.px, pp.py, 6, 0, Math.PI * 2);
+  ctx.arc(pp.px, pp.py, 6.5, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
   ctx.arc(pp.px, pp.py, 2.5, 0, Math.PI * 2);
   ctx.fill();
+
+  ctx.fillStyle = '#34D399';
+  ctx.font = '11px monospace';
+  ctx.fillText(
+    `Readout: Exact ${state.polarityIndex > 0 ? `+${state.polarityIndex}` : state.polarityIndex} (${state.entropy} bits · 0 Collapse)`,
+    0,
+    radius + 46
+  );
 
   ctx.restore();
 }
