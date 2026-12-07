@@ -60,3 +60,9 @@ On their own, bare continuous polarity numbers ($\mathbb{P} \cong \mathbb{R}_{>0
 npm install
 npm run dev
 ```
+
+## Vercel Deployment
+
+This is a client-only Vite SPA. In Vercel, use the repository root as the project
+root; the checked-in `vercel.json` configures `npm run build` and publishes `dist`.
+No runtime environment variables are currently required.
