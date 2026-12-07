@@ -753,7 +753,7 @@ export const ArtiliadinOperationsCanvas: React.FC<ArtiliadinOperationsCanvasProp
       <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-[#0B1120] shadow-inner">
         <canvas
           ref={canvasRef}
-          className="w-full h-[360px] block"
+          className="w-full h-[min(360px,72vw)] min-h-[260px] block"
         />
 
         {/* Bottom Player Transport Controls */}

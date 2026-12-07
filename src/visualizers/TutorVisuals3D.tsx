@@ -378,7 +378,7 @@ export const LaymanComparisonStage3D: React.FC<Sandbox3DProps> = ({
         }}
         onMouseUp={() => setDragging(false)}
         onMouseLeave={() => setDragging(false)}
-        className="w-full h-[320px] block cursor-grab active:cursor-grabbing"
+        className="w-full h-[min(320px,72vw)] min-h-[240px] block cursor-grab active:cursor-grabbing"
       />
     </div>
   );
@@ -536,7 +536,7 @@ export const LessonVisualCanvas: React.FC<LessonVisualProps> = ({ lessonId }) =>
         }}
         onMouseUp={() => setDragging(false)}
         onMouseLeave={() => setDragging(false)}
-        className="w-full h-[290px] block cursor-grab active:cursor-grabbing"
+        className="w-full h-[min(290px,72vw)] min-h-[220px] block cursor-grab active:cursor-grabbing"
       />
 
       {/* Quick Inline Controls for Live Visual Manipulation */}

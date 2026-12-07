@@ -27,6 +27,8 @@ interface PresentationViewProps {
 export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab }) => {
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [showGrid, setShowGrid] = useState<boolean>(false);
+  const [showControls, setShowControls] = useState<boolean>(false);
+  const [showRigor, setShowRigor] = useState<boolean>(false);
 
   // Interactive parameters shared cleanly with PresentationCanvas
   const [thetaDeg, setThetaDeg] = useState<number>(60);
@@ -65,6 +67,11 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
     const timer = window.setTimeout(() => setNoiseActive(false), 4500);
     return () => window.clearTimeout(timer);
   }, [noiseActive]);
+
+  useEffect(() => {
+    setShowControls(false);
+    setShowRigor(false);
+  }, [currentIdx]);
 
   // Live physical metrics computed strictly from Shannon & spherical geometry
   const thetaRad = (thetaDeg * Math.PI) / 180;
@@ -141,35 +148,26 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
           </div>
         </div>
 
-        {/* 30-Page Progress Strip */}
+        {/* Quiet progress indicator; the full directory stays on demand. */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3">
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-2">
-            <span>Deck Timeline (Use Arrow Keys ← / → or click any page)</span>
+          <div className="flex items-center justify-between gap-3 text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-2">
+            <span>Story progress · Use ← / → to move</span>
             <span className="tabular-nums">
               {Math.round(((currentIdx + 1) / totalSlides) * 100)}% Complete
             </span>
           </div>
-          <div className="grid grid-cols-10 sm:grid-cols-[repeat(15,minmax(0,1fr))] lg:grid-cols-[repeat(30,minmax(0,1fr))] gap-1">
-            {PRESENTATION_SLIDES.map((item, idx) => {
-              const isActive = idx === currentIdx;
-              const isPast = idx < currentIdx;
-              return (
-                <button
-                  key={item.page}
-                  onClick={() => setCurrentIdx(idx)}
-                  title={`Page ${item.page}: ${item.title}`}
-                  className={`h-6 rounded text-[10px] font-mono tabular-nums transition-all flex items-center justify-center ${
-                    isActive
-                      ? 'bg-indigo-600 text-white font-bold shadow-sm'
-                      : isPast
-                      ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-900'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  }`}
-                >
-                  {item.page}
-                </button>
-              );
-            })}
+          <div
+            className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+            role="progressbar"
+            aria-label="Presentation progress"
+            aria-valuemin={1}
+            aria-valuemax={totalSlides}
+            aria-valuenow={currentIdx + 1}
+          >
+            <div
+              className="h-full rounded-full bg-indigo-600 transition-[width] duration-300"
+              style={{ width: `${((currentIdx + 1) / totalSlides) * 100}%` }}
+            />
           </div>
         </div>
 
@@ -222,7 +220,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
         {/* Main Presentation Stage: 12-Col Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Stage: Interactive Visual Simulation & Controls (7 Cols) */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="order-2 space-y-4 lg:order-1 lg:col-span-7">
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
@@ -230,6 +228,16 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
                 </span>
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
+                    onClick={() => setShowControls((visible) => !visible)}
+                    aria-expanded={showControls}
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                  >
+                    {showControls ? 'Hide controls' : 'Adjust visual'}
+                  </button>
+                  {showControls && <>
+                  <button
+                    type="button"
                     onClick={() => setNoiseActive((v) => !v)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                       noiseActive
@@ -241,6 +249,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
                     <span>{noiseActive ? 'Noise Active (Azimuthal/Thermal)' : 'Inject Noise'}</span>
                   </button>
                   <button
+                    type="button"
                     onClick={handleResetParams}
                     className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
                     title="Reset visual dials"
@@ -248,6 +257,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset</span>
                   </button>
+                  </>}
                 </div>
               </div>
 
@@ -263,8 +273,8 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
                 {slide.visualCaption}
               </p>
 
-              {/* Interactive Controls */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+              {/* Optional interactive controls */}
+              {showControls && <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <div>
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <label htmlFor="pres-theta" className="font-medium text-slate-700 dark:text-slate-300">
@@ -327,10 +337,10 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
                     className="w-full accent-amber-500 cursor-pointer"
                   />
                 </div>
-              </div>
+              </div>}
 
               {/* Live Tabular Metrics Readout */}
-              <div className="grid grid-cols-3 gap-3 pt-2">
+              {showControls && <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 <div className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3">
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">
                     Polarity Index Π = cos(θ)
@@ -358,12 +368,12 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
                     {shannonBits.toFixed(2)} bits/sym
                   </div>
                 </div>
-              </div>
+              </div>}
             </div>
           </div>
 
           {/* Right Deck: Layman Explanation + Mathematical Rigor (5 Cols) */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="order-1 space-y-4 lg:order-2 lg:col-span-5">
             {/* Layman Card */}
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -380,8 +390,18 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
               </p>
             </div>
 
+            <button
+              type="button"
+              onClick={() => setShowRigor((visible) => !visible)}
+              aria-expanded={showRigor}
+              className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-left text-xs font-semibold text-indigo-700 transition-colors hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-900 dark:text-indigo-300"
+            >
+              <span>{showRigor ? 'Hide the mathematical detail' : 'Want the mathematical detail?'}</span>
+              <Scale className="h-4 w-4" />
+            </button>
+
             {/* Mathematical Rigor Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3.5">
+            {showRigor && <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3.5">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                 <Scale className="w-4 h-4" />
                 <span>{slide.rigorHeading}</span>
@@ -411,7 +431,7 @@ export const PresentationView: React.FC<PresentationViewProps> = ({ onOpenLab })
                 </span>
                 {slide.scopeNote}
               </div>
-            </div>
+            </div>}
 
             {onOpenLab && currentIdx === totalSlides - 1 && (
               <button

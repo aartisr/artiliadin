@@ -14,6 +14,7 @@ import {
 import { MathView } from './MathView';
 import { ArtiliadinVisualShowcase } from './ArtiliadinVisualShowcase';
 import { Shield, CheckCircle2, Award, BookMarked, Sparkles } from 'lucide-react';
+import { PageContainer } from '../ui/StudioLayout';
 
 export const MathematicalDefense: React.FC = () => {
   const [selectedTheorem, setSelectedTheorem] = useState<string>(ARTILIADIN_THEOREMS[4].id); // Default to Theorem V shield
@@ -21,7 +22,7 @@ export const MathematicalDefense: React.FC = () => {
   const activeTheorem = ARTILIADIN_THEOREMS.find(t => t.id === selectedTheorem) || ARTILIADIN_THEOREMS[4];
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-10 space-y-12">
+    <PageContainer className="space-y-12">
       {/* Visual Proof Engine: Animations, Video Reel, Illustrations & Worked Examples */}
       <ArtiliadinVisualShowcase />
 
@@ -278,6 +279,6 @@ export const MathematicalDefense: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 };

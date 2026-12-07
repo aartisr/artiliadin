@@ -11,6 +11,7 @@ import {
   QUBIT_VS_PLECCATIVE_DIFFS,
 } from '../domain/mathEngine';
 import { PolarityCanvas } from '../visualizers/PolarityCanvas';
+import { PageContainer } from '../ui/StudioLayout';
 import { Sliders, Activity, Cpu, ShieldCheck, RefreshCw, Zap, Eye } from 'lucide-react';
 
 export const PolarityLab: React.FC = () => {
@@ -46,7 +47,7 @@ export const PolarityLab: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-10 space-y-10">
+    <PageContainer className="space-y-10">
       {/* Hero Header */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>
@@ -382,6 +383,6 @@ export const PolarityLab: React.FC = () => {
           </table>
         </div>
       </section>
-    </div>
+    </PageContainer>
   );
 };

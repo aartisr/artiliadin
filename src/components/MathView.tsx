@@ -10,7 +10,7 @@ interface MathViewProps {
   display?: boolean;
 }
 
-export const MathView: React.FC<MathViewProps> = ({ latex, display = false }) => {
+export const MathView: React.FC<MathViewProps> = React.memo(({ latex, display = false }) => {
   const containerRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
@@ -33,4 +33,6 @@ export const MathView: React.FC<MathViewProps> = ({ latex, display = false }) =>
   }, [latex, display]);
 
   return <span ref={containerRef} className={display ? 'block my-3 overflow-x-auto py-2 text-center' : 'inline-block'} />;
-};
+});
+
+MathView.displayName = 'MathView';

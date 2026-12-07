@@ -6,6 +6,7 @@
 import React, { useState } from 'react';
 import { APPLICATION_DEMOS } from '../domain/mathEngine';
 import { Radio, Cpu, Key, ArrowRight, Brain, Atom, Database } from 'lucide-react';
+import { PageContainer } from '../ui/StudioLayout';
 
 export const ApplicationsView: React.FC = () => {
   const [selectedDemoId, setSelectedDemoId] = useState<string>(APPLICATION_DEMOS[0].id);
@@ -26,7 +27,7 @@ export const ApplicationsView: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-10 space-y-10">
+    <PageContainer className="space-y-10">
       {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
         <div className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-2">
@@ -161,6 +162,6 @@ export const ApplicationsView: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 };

@@ -107,7 +107,7 @@ const OPERATION_GUIDES: OperationGuide[] = [
   },
 ];
 
-export const ArtiliadinVisualShowcase: React.FC = () => {
+export const ArtiliadinVisualShowcase: React.FC = React.memo(() => {
   const [stage, setStage] = useState<ArtiliadinStageId>('reel');
   const [thetaDeg, setThetaDeg] = useState<number>(60);
   const [noiseAmp, setNoiseAmp] = useState<number>(0.25);
@@ -491,4 +491,6 @@ export const ArtiliadinVisualShowcase: React.FC = () => {
       </div>
     </section>
   );
-};
+});
+
+ArtiliadinVisualShowcase.displayName = 'ArtiliadinVisualShowcase';

@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { PleccativeState } from '../domain/mathEngine';
+import { useCanvasAnimation } from '../hooks/useCanvasAnimation';
 
 interface PolarityCanvasProps {
   state: PleccativeState;
@@ -13,55 +14,37 @@ interface PolarityCanvasProps {
   collapsedQubitPole?: '0' | '1' | null;
 }
 
-export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({
+export const PolarityCanvas: React.FC<PolarityCanvasProps> = React.memo(({
   state,
   mode,
   noiseActive = false,
   collapsedQubitPole = null,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const timeRef = useRef(0);
   const [rotation, setRotation] = useState({ x: 0.3, y: 0.5 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  const renderFrame = useCallback((ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, elapsedSeconds: number) => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const width = canvas.width;
+    const height = canvas.height;
+    const cx = width / 2;
+    const cy = height / 2;
+    timeRef.current += elapsedSeconds * 1.2;
+    const time = timeRef.current;
 
-    let animationFrameId: number;
-    let time = 0;
+    if (mode === 'manifold') {
+      drawPleccativeManifold(ctx, cx, cy, state, rotation, time);
+    } else if (mode === 'comparison') {
+      drawComparisonSpheres(ctx, width, height, state, rotation, time, noiseActive, collapsedQubitPole);
+    } else {
+      drawInterferenceWaveform(ctx, width, height, state, time);
+    }
+  }, [collapsedQubitPole, mode, noiseActive, rotation, state]);
 
-    const render = () => {
-      time += 0.02;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const width = canvas.width;
-      const height = canvas.height;
-      const cx = width / 2;
-      const cy = height / 2;
-
-      if (mode === 'manifold') {
-        // Draw Artiliadin Pleccative Polarity Sphere & Riemannian Geodesic
-        drawPleccativeManifold(ctx, cx, cy, state, rotation, time);
-      } else if (mode === 'comparison') {
-        // Draw Side-by-Side: Quantum Bloch Sphere vs Artiliadin Polarity Sphere
-        drawComparisonSpheres(ctx, width, height, state, rotation, time, noiseActive, collapsedQubitPole);
-      } else {
-        // Draw Signal Interference Waveforms
-        drawInterferenceWaveform(ctx, width, height, state, time);
-      }
-
-      animationFrameId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, [state, mode, rotation, noiseActive, collapsedQubitPole]);
+  useCanvasAnimation(canvasRef, renderFrame);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     setIsDragging(true);
@@ -101,7 +84,7 @@ export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        className="w-full h-[420px] cursor-grab active:cursor-grabbing"
+        className="w-full h-[min(420px,72vw)] min-h-[260px] cursor-grab active:cursor-grabbing"
       />
 
       <div className="absolute bottom-3 right-4 z-10 text-[11px] font-mono text-slate-400 bg-slate-950/80 px-2.5 py-1 rounded border border-slate-800 pointer-events-none">
@@ -109,7 +92,9 @@ export const PolarityCanvas: React.FC<PolarityCanvasProps> = ({
       </div>
     </div>
   );
-};
+});
+
+PolarityCanvas.displayName = 'PolarityCanvas';
 
 // Helper drawing functions for Canvas
 function drawPleccativeManifold(

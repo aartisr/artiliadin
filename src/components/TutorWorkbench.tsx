@@ -12,6 +12,7 @@ import {
 } from '../tutor-engine/tutorCurriculum';
 import { MathView } from './MathView';
 import { LaymanComparisonStage3D, LessonVisualCanvas } from '../visualizers/TutorVisuals3D';
+import { PageContainer } from '../ui/StudioLayout';
 import {
   BookOpen,
   CheckCircle2,
@@ -26,12 +27,20 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
+const TIER_LABELS: Record<TutorTier, string> = {
+  Intuitive: 'Start Here',
+  Undergraduate: 'Build the Math',
+  'Nobel Laureate': 'Research Depth',
+};
+
 export const TutorWorkbench: React.FC = () => {
   const [activeTier, setActiveTier] = useState<TutorTier>('Intuitive');
   const [lessonIndex, setLessonIndex] = useState<number>(0);
   const [completedLessons, setCompletedLessons] = useState<Record<string, boolean>>({});
   const [selectedOptionIdx, setSelectedOptionIdx] = useState<number | null>(null);
   const [activeGlossaryTerm, setActiveGlossaryTerm] = useState<string>(TUTOR_GLOSSARY[0].term);
+  const [showSandbox, setShowSandbox] = useState(false);
+  const [showGlossary, setShowGlossary] = useState(false);
 
   // Interactive Layman Analogy Playground State
   const [dimmerDeg, setDimmerDeg] = useState<number>(60); // 0° (+1) to 180° (-1)
@@ -86,7 +95,7 @@ export const TutorWorkbench: React.FC = () => {
     TUTOR_GLOSSARY.find((g) => g.term === activeGlossaryTerm) || TUTOR_GLOSSARY[0];
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-10 space-y-10">
+    <PageContainer className="space-y-10">
       {/* Header */}
       <div className="border-b border-slate-200 dark:border-slate-800 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
@@ -116,7 +125,7 @@ export const TutorWorkbench: React.FC = () => {
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                {tier}
+                {TIER_LABELS[tier]}
               </button>
             ))}
           </div>
@@ -131,7 +140,7 @@ export const TutorWorkbench: React.FC = () => {
       </div>
 
       {/* Interactive Layman Playground: Switch vs. Coin vs. Pleccative Dimmer */}
-      <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 space-y-6">
+      <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 md:p-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
@@ -148,6 +157,18 @@ export const TutorWorkbench: React.FC = () => {
 
           <div className="flex items-center gap-3 shrink-0">
             <button
+              type="button"
+              onClick={() => setShowSandbox((visible) => !visible)}
+              aria-expanded={showSandbox}
+              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{showSandbox ? 'Hide Sandbox' : 'Try the Sandbox'}</span>
+            </button>
+            {showSandbox && (
+              <>
+            <button
+              type="button"
               onClick={() => setNoiseBumpActive(true)}
               className="flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 transition-colors whitespace-nowrap shrink-0"
             >
@@ -155,6 +176,7 @@ export const TutorWorkbench: React.FC = () => {
               <span>{noiseBumpActive ? 'Noise Impact Active' : 'Simulate Noise Bump'}</span>
             </button>
             <button
+              type="button"
               onClick={() => {
                 setDimmerDeg(60);
                 setPhiDeg(35);
@@ -165,9 +187,12 @@ export const TutorWorkbench: React.FC = () => {
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
             </button>
+              </>
+            )}
           </div>
         </div>
 
+        {showSandbox && <div className="space-y-6">
         {/* Live 3D & Animated Comparison Stage */}
         <LaymanComparisonStage3D
           dimmerDeg={dimmerDeg}
@@ -300,13 +325,17 @@ export const TutorWorkbench: React.FC = () => {
             </p>
           </div>
         </div>
+        </div>}
       </section>
 
       {/* Progressive Lesson Step Bar */}
-      <div className="space-y-4">
+      <div className="space-y-4" aria-label="Course progress">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs font-medium text-slate-600 dark:text-slate-400">
-            <span className="font-semibold text-slate-900 dark:text-white">{activeTier} Curriculum:</span>{' '}
+            <span className="mr-2 inline-flex items-center rounded-full bg-indigo-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
+              Step 1 of 3
+            </span>
+              <span className="font-semibold text-slate-900 dark:text-white">{TIER_LABELS[activeTier]}:</span>{' '}
             {tierMeta.goal}
           </div>
           <div className="text-xs font-mono text-slate-500 tabular-nums">
@@ -349,13 +378,13 @@ export const TutorWorkbench: React.FC = () => {
       <article className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 space-y-8">
         {/* Lesson Title Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-6">
-          <div className="flex items-start gap-3.5">
+              <div className="flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400">
-                <span>{activeTier} Tier</span>
+                <span>{TIER_LABELS[activeTier]}</span>
                 <span aria-hidden="true">·</span>
                 <span>Lesson {currentLesson.stepNumber}</span>
                 <span aria-hidden="true">·</span>
@@ -367,7 +396,7 @@ export const TutorWorkbench: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setLessonIndex((i) => Math.max(0, i - 1))}
               disabled={lessonIndex === 0}
@@ -390,6 +419,10 @@ export const TutorWorkbench: React.FC = () => {
         {/* Section 1: In Plain English + Everyday Analogy */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-indigo-600 text-white">1</span>
+              <span>Understand the idea</span>
+            </div>
             <div className="space-y-2">
               <div className="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">
                 In Plain English (The 15-Second Idea)
@@ -424,6 +457,10 @@ export const TutorWorkbench: React.FC = () => {
 
           {/* Section 2: Formal Equation + Symbol-by-Symbol Decoder */}
           <div className="lg:col-span-5 space-y-5">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-500 text-white">2</span>
+              <span>Optional: see the math</span>
+            </div>
             <div className="bg-slate-50 dark:bg-slate-950 p-6 rounded-xl border border-slate-200 dark:border-slate-800 space-y-4">
               <div>
                 <div className="text-xs font-mono uppercase tracking-wider text-slate-500">
@@ -471,6 +508,10 @@ export const TutorWorkbench: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6 border-t border-slate-100 dark:border-slate-800">
           {/* Step-by-Step Logical Breakdown */}
           <div className="space-y-4">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-500 text-white">3</span>
+              <span>Connect the dots</span>
+            </div>
             <div className="text-xs font-mono uppercase tracking-wider text-slate-500">
               How It Works, Step by Step
             </div>
@@ -525,7 +566,7 @@ export const TutorWorkbench: React.FC = () => {
         <div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-4">
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">
             <HelpCircle className="w-4 h-4" />
-            <span>Quick Intuition Check</span>
+            <span>Final step · Quick intuition check</span>
           </div>
           <p className="text-base font-semibold text-slate-900 dark:text-white">
             {currentLesson.socraticCheck.prompt}
@@ -580,9 +621,17 @@ export const TutorWorkbench: React.FC = () => {
               Click any concept below to compare its simple everyday meaning with its formal mathematical definition.
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => setShowGlossary((visible) => !visible)}
+            aria-expanded={showGlossary}
+            className="self-start rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300 dark:hover:text-indigo-300"
+          >
+            {showGlossary ? 'Hide Dictionary' : 'Open Dictionary'}
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {showGlossary && <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 flex flex-wrap gap-2">
             {TUTOR_GLOSSARY.map((entry) => {
               const active = entry.term === activeGlossaryItem.term;
@@ -615,8 +664,8 @@ export const TutorWorkbench: React.FC = () => {
               Technical Definition: {activeGlossaryItem.technicalDefinition}
             </p>
           </div>
-        </div>
+        </div>}
       </section>
-    </div>
+    </PageContainer>
   );
 };

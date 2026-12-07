@@ -195,7 +195,7 @@ export const PresentationCanvas: React.FC<PresentationCanvasProps> = ({
         }}
         onMouseUp={() => setDragging(false)}
         onMouseLeave={() => setDragging(false)}
-        className="w-full h-[340px] block cursor-grab active:cursor-grabbing"
+        className="w-full h-[min(340px,72vw)] min-h-[240px] block cursor-grab active:cursor-grabbing"
       />
     </div>
   );
