@@ -1,5 +1,7 @@
 # Artiliadin & Pleccative Polarity Studio: Beyond Binary and Qubits
 
+Live studio: <https://pleccative.ai-aarti.com/> · [GitHub Pages documentation](https://aartisr.github.io/artiliadin/) · [Source repository](https://github.com/aartisr/artiliadin) · [Wiki](https://github.com/aartisr/artiliadin/wiki)
+
 An interactive mathematical research studio, 3D manifold visualizer, and progressive tutoring workbench formalizing **Pleccative Numbers ($\mathbb{P}$)** under **Artiliadin Theory**.
 
 > **Academic Manuscript (APA Format):** See [`docs/Artiliadin_Theory_Nobel_Manuscript.md`](docs/Artiliadin_Theory_Nobel_Manuscript.md) for the complete peer-review-ready theoretical paper, formal lemmas, QED proofs, and experimental falsifiability protocols.
@@ -66,3 +68,18 @@ npm run dev
 This is a client-only Vite SPA. In Vercel, use the repository root as the project
 root; the checked-in `vercel.json` configures `npm run build` and publishes `dist`.
 No runtime environment variables are currently required.
+
+## IndexNow
+
+Submit the live site URL to IndexNow without installing another dependency:
+
+```bash
+export INDEXNOW_KEY="your-indexnow-key"
+npm run indexnow -- \
+  --host pleccative.ai-aarti.com \
+  --url https://pleccative.ai-aarti.com/
+```
+
+The key must also be publicly available at
+`https://pleccative.ai-aarti.com/<your-indexnow-key>.txt`. For multiple URLs,
+repeat `--url` or pass `--url-list changed-urls.txt` with one URL per line.

@@ -1,0 +1,11 @@
+{
+  "name": "Artiliadin & Pleccative Polarity Studio",
+  "short_name": "Pleccative Studio",
+  "description": "Interactive research and learning studio for the proposed Artiliadin Theory and Pleccative Numbers framework.",
+  "start_url": "https://pleccative.ai-aarti.com/",
+  "scope": "https://pleccative.ai-aarti.com/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#4f46e5",
+  "lang": "en-US"
+}

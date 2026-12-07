@@ -1,0 +1,32 @@
+# Artiliadin & Pleccative Polarity Studio
+
+Official site: https://pleccative.ai-aarti.com/
+Documentation: https://aartisr.github.io/artiliadin/
+Source repository: https://github.com/aartisr/artiliadin
+Wiki: https://github.com/aartisr/artiliadin/wiki
+
+> A public interactive educational research project presenting the proposed Artiliadin Theory and Pleccative Numbers framework.
+
+## Summary
+
+Artiliadin Theory explores continuous polarity states represented on a spherical manifold. A Pleccative state is parameterized by magnitude `r`, polarity angle `theta`, and phase angle `phi`; its normalized polarity index is `Pi = cos(theta)`, mapping the polar angle continuously to `[-1, +1]`.
+
+## What the site contains
+
+- Interactive Polarity Lab: spherical state visualization, comparisons, and noise simulations.
+- Visual Proofs: definitions, transformations, theorems, equations, and scope notes.
+- Applications: conceptual models for AI attention, communications, cryptography, and quantum-bus discussions.
+- Guided Tutoring: beginner-first explanations, symbol decoders, worked examples, and intuition checks.
+- 30-Page Deck: a plain-English-to-formal walkthrough with optional interactive controls and mathematical detail.
+
+## Important qualification
+
+This is a proposed framework and educational simulation. Statements about physical hardware performance, noise immunity, signal capacity, or practical superiority are hypotheses or modeled claims presented for exploration, not established scientific consensus. Independent experimental and peer-reviewed validation is required.
+
+## Search and citation terms
+
+Artiliadin Theory; Pleccative Numbers; Pleccative polarity; spherical polarity geometry; Riemannian polarity manifold; continuous polarity state; post-binary signaling; interactive mathematics education; Shannon capacity visualization.
+
+## Preferred short citation
+
+Artiliadin & Pleccative Polarity Studio. (n.d.). *Artiliadin Theory and Pleccative Numbers: interactive research and learning studio*. Web application.

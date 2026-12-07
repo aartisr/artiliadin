@@ -18,6 +18,12 @@ const FOOTER_SIGNALS = [
   { label: '60FPS Tensor Simulation', icon: Zap, tone: 'text-emerald-500' },
 ] as const;
 
+const PUBLIC_LINKS = [
+  { label: 'Documentation', href: 'https://aartisr.github.io/artiliadin/' },
+  { label: 'GitHub Wiki', href: 'https://github.com/aartisr/artiliadin/wiki' },
+  { label: 'Source', href: 'https://github.com/aartisr/artiliadin' },
+] as const;
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<StudioTab>('defense');
   const openLab = useCallback(() => setActiveTab('lab'), []);
@@ -63,6 +69,13 @@ export default function App() {
 
           <div>
             <span>© 2026 Artiliadin Mathematical Foundation</span>
+            <nav aria-label="Public project links" className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 md:justify-end">
+              {PUBLIC_LINKS.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-400">
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </div>
       </footer>
